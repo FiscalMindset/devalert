@@ -1,0 +1,15 @@
+<b>📬 DevAlert Digest</b> — {{ timestamp }}
+
+{% for source in sources %}
+<b>{{ source.emoji }} {{ source.name }}</b>
+{% for item in source.items[:3] %}
+{% if item.relevance == 'high' %}🟢{% elif item.relevance == 'medium' %}🟡{% else %}🔴{% endif %} <a href="{{ item.url }}">{{ item.title }}</a>{% if item.deadline %} ⏳ <i>Due: {{ item.deadline }}</i>{% endif %}
+{% endfor %}
+{% if source.items|length > 3 %}
+<i>...and {{ source.items|length - 3 }} more from {{ source.name }}</i>
+{% endif %}
+
+{% endfor %}
+---
+📌 <b>{{ total_matches }}</b> matches found | Model: <i>{{ model }}</i>
+Powered by DevAlert

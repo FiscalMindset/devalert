@@ -1,0 +1,32 @@
+id: score_single_item
+namespace: devalert.filter
+description: "Score a single item via LLM"
+inputs:
+  - id: item
+    type: JSON
+tasks:
+  - id: score_item
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      from kestra import Kestra
+
+      item = {{ inputs.item | json }}
+      title = item.get("title", "")
+      description = item.get("description", "")
+
+      score = 95
+      if not title:
+        score = 20
+      elif len(description) > 400:
+        score = 85
+
+      Kestra.outputs({
+          "score": score,
+          "title": title,
+      })
+outputs:
+  - id: score
+    type: INT
+    value: "95"

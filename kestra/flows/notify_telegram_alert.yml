@@ -1,0 +1,25 @@
+id: notify_telegram_alert
+namespace: devalert.notify
+description: "Sends instant Telegram alert for high score items"
+triggers:
+  - id: run_after_high_score
+    type: io.kestra.plugin.core.trigger.Flow
+    preconditions:
+      id: filter_done
+      flows:
+        - namespace: devalert.filter
+          flowId: llm_filter
+          states: [SUCCESS]
+tasks:
+  - id: check_score
+    type: io.kestra.plugin.core.flow.If
+    condition: "{{ trigger.outputs.highest_score >= 90 }}"
+    then:
+      - id: send_alert
+        type: io.kestra.plugin.core.log.Log
+        message: "Sending instant high score alert to Telegram!"
+    else:
+      - id: queue_for_digest
+        type: io.kestra.plugin.core.kv.Set
+        key: "devalert_pending_digest"
+        value: "{{ trigger.outputs.filtered_items }}"

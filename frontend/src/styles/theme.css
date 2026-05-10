@@ -1,0 +1,88 @@
+:root {
+  --bg-primary: #060B14;
+  --bg-secondary: #0C1525;
+  --bg-tertiary: #14203A;
+  --surface: #1A2744;
+  --surface-hover: #243355;
+
+  --accent: #00FFB2;
+  --accent-dim: rgba(0, 255, 178, 0.3);
+  --accent-glow: 0 0 20px rgba(0, 255, 178, 0.15);
+
+  --alert: #FF4D6D;
+  --alert-dim: rgba(255, 77, 109, 0.3);
+
+  --kestra-purple: #7B61FF;
+  --kestra-purple-dim: rgba(123, 97, 255, 0.3);
+
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --text-dim: #475569;
+
+  --border: #1E2D4A;
+  --border-light: #2A3F5F;
+
+  --status-success: #00FFB2;
+  --status-running: #3B82F6;
+  --status-failed: #FF4D6D;
+  --status-warning: #FBBF24;
+  --status-paused: #FB923C;
+  --status-killed: #6B7280;
+  --status-created: #9CA3AF;
+
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Clash Display', sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+
+  --sidebar-width: 240px;
+  --navbar-height: 56px;
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+.light-theme {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-tertiary: #E2E8F0;
+  --surface: #FFFFFF;
+  --surface-hover: #F8FAFC;
+
+  --accent: #059669;
+  --accent-dim: rgba(5, 150, 105, 0.2);
+  --accent-glow: 0 0 20px rgba(5, 150, 105, 0.1);
+
+  --alert: #DC2626;
+  --alert-dim: rgba(220, 38, 38, 0.15);
+
+  --kestra-purple: #6D28D9;
+  --kestra-purple-dim: rgba(109, 40, 217, 0.15);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-dim: #94A3B8;
+
+  --border: #CBD5E1;
+  --border-light: #E2E8F0;
+
+  --status-success: #059669;
+  --status-running: #2563EB;
+  --status-failed: #DC2626;
+  --status-warning: #D97706;
+  --status-paused: #EA580C;
+  --status-killed: #6B7280;
+  --status-created: #9CA3AF;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}

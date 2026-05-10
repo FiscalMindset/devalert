@@ -1,0 +1,253 @@
+{
+  "communities": {
+    "0": [
+      "dashboard_dashboard_dashboard",
+      "dashboard_dashboard_notificationmini",
+      "dashboard_dashboard_statcard",
+      "kestralink_kestralink_kestralink",
+      "navbar_navbar_navbar",
+      "pages_home_home",
+      "pages_kestracontrol_kestracontrol",
+      "src_app_app",
+      "src_app_jsx",
+      "src_components_dashboard_dashboard_jsx",
+      "src_components_kestralink_kestralink_jsx",
+      "src_components_navbar_navbar_jsx",
+      "src_pages_home_jsx",
+      "src_pages_kestracontrol_jsx",
+      "src_stores_kestrastore_js",
+      "src_stores_notificationstore_js",
+      "stores_kestrastore_usekestrastore",
+      "stores_notificationstore_usenotificationstore"
+    ],
+    "1": [
+      "src_utils_formatters_js",
+      "utils_formatters_countdown",
+      "utils_formatters_formatbytes",
+      "utils_formatters_formatduration",
+      "utils_formatters_formatloglevel",
+      "utils_formatters_formatrelevance",
+      "utils_formatters_formattimestamp",
+      "utils_formatters_log_level_colors",
+      "utils_formatters_status_colors",
+      "utils_formatters_status_icons",
+      "utils_formatters_statuscolor",
+      "utils_formatters_statusicon",
+      "utils_formatters_timeago",
+      "utils_formatters_truncate"
+    ],
+    "2": [
+      "customsourcebuilder_customsourcebuilder_crontohuman",
+      "customsourcebuilder_customsourcebuilder_customsourcebuilder",
+      "customsourcebuilder_customsourcebuilder_extraction_fields",
+      "customsourcebuilder_customsourcebuilder_validatesourcespec",
+      "customsourcebuilder_sourcepreview_sourcepreview",
+      "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "src_components_customsourcebuilder_sourcepreview_jsx",
+      "src_utils_kestraapi_js",
+      "utils_kestraapi_buildquerystring",
+      "utils_kestraapi_kestraapi",
+      "utils_kestraapi_request"
+    ],
+    "3": [
+      "modelselector_modelselector_models",
+      "modelselector_modelselector_modelselector",
+      "pages_preferences_preferences",
+      "preferencepanel_preferencepanel_digest_intervals",
+      "preferencepanel_preferencepanel_preferencepanel",
+      "preferencepanel_preferencepanel_skill_levels",
+      "src_components_modelselector_modelselector_jsx",
+      "src_components_preferencepanel_preferencepanel_jsx",
+      "src_pages_preferences_jsx",
+      "src_stores_preferencestore_js",
+      "stores_preferencestore_usepreferencestore"
+    ],
+    "4": [
+      "pages_sources_sources",
+      "sourcegrid_sourcecard_sourcecard",
+      "sourcegrid_sourcecard_status_dot",
+      "sourcegrid_sourcegrid_sourcegrid",
+      "sourcegrid_sourcegrid_visual_sources",
+      "src_components_sourcegrid_sourcecard_jsx",
+      "src_components_sourcegrid_sourcegrid_jsx",
+      "src_pages_sources_jsx",
+      "src_stores_sourcestore_js",
+      "stores_sourcestore_usesourcestore"
+    ],
+    "5": [
+      "notificationfeed_notificationcard_notificationcard",
+      "notificationfeed_notificationcard_relevance_icons",
+      "notificationfeed_notificationcard_timeago",
+      "notificationfeed_notificationcard_type_colors",
+      "notificationfeed_notificationfeed_notificationfeed",
+      "notificationfeed_notificationfeed_tabs",
+      "src_components_notificationfeed_notificationcard_jsx",
+      "src_components_notificationfeed_notificationfeed_jsx"
+    ],
+    "6": [
+      "src_utils_sourceschema_js",
+      "utils_sourceschema_coralschema",
+      "utils_sourceschema_crontohuman",
+      "utils_sourceschema_field_labels",
+      "utils_sourceschema_generateflowyaml",
+      "utils_sourceschema_validatesourcespec"
+    ],
+    "7": [
+      "hooks_usenotifications_loadfromstorage",
+      "hooks_usenotifications_savetostorage",
+      "hooks_usenotifications_usenotifications",
+      "src_hooks_usenotifications_js"
+    ],
+    "8": [
+      "src_main_jsx",
+      "src_router_jsx",
+      "src_router_router"
+    ],
+    "9": [
+      "kestraembed_kestraembed_kestraembed",
+      "src_components_kestraembed_kestraembed_jsx"
+    ],
+    "10": [
+      "vite_config_js"
+    ]
+  },
+  "cohesion": {
+    "0": 0.22,
+    "1": 0.14,
+    "2": 0.22,
+    "3": 0.27,
+    "4": 0.24,
+    "5": 0.29,
+    "6": 0.33,
+    "7": 0.5,
+    "8": 0.67,
+    "9": 1.0,
+    "10": 1.0
+  },
+  "gods": [
+    {
+      "id": "stores_kestrastore_usekestrastore",
+      "label": "useKestraStore",
+      "degree": 7
+    },
+    {
+      "id": "stores_notificationstore_usenotificationstore",
+      "label": "useNotificationStore",
+      "degree": 7
+    },
+    {
+      "id": "utils_kestraapi_kestraapi",
+      "label": "kestraApi",
+      "degree": 6
+    },
+    {
+      "id": "stores_preferencestore_usepreferencestore",
+      "label": "usePreferenceStore",
+      "degree": 5
+    },
+    {
+      "id": "src_app_app",
+      "label": "App()",
+      "degree": 3
+    },
+    {
+      "id": "dashboard_dashboard_dashboard",
+      "label": "Dashboard()",
+      "degree": 3
+    },
+    {
+      "id": "stores_sourcestore_usesourcestore",
+      "label": "useSourceStore",
+      "degree": 3
+    },
+    {
+      "id": "navbar_navbar_navbar",
+      "label": "Navbar()",
+      "degree": 2
+    },
+    {
+      "id": "notificationfeed_notificationcard_timeago",
+      "label": "timeAgo()",
+      "degree": 2
+    },
+    {
+      "id": "notificationfeed_notificationcard_notificationcard",
+      "label": "NotificationCard()",
+      "degree": 2
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Navbar()",
+      "target": "useNotificationStore",
+      "source_files": [
+        "src/components/Navbar/Navbar.jsx",
+        "src/stores/notificationStore.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "peripheral node `Navbar()` unexpectedly reaches hub `useNotificationStore`"
+    },
+    {
+      "source": "PreferencePanel()",
+      "target": "usePreferenceStore",
+      "source_files": [
+        "src/components/PreferencePanel/PreferencePanel.jsx",
+        "src/stores/preferenceStore.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "peripheral node `PreferencePanel()` unexpectedly reaches hub `usePreferenceStore`"
+    },
+    {
+      "source": "KestraLink()",
+      "target": "useKestraStore",
+      "source_files": [
+        "src/components/KestraLink/KestraLink.jsx",
+        "src/stores/kestraStore.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "peripheral node `KestraLink()` unexpectedly reaches hub `useKestraStore`"
+    },
+    {
+      "source": "Preferences()",
+      "target": "usePreferenceStore",
+      "source_files": [
+        "src/pages/Preferences.jsx",
+        "src/stores/preferenceStore.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "peripheral node `Preferences()` unexpectedly reaches hub `usePreferenceStore`"
+    },
+    {
+      "source": "App()",
+      "target": "useNotificationStore",
+      "source_files": [
+        "src/App.jsx",
+        "src/stores/notificationStore.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `kestraApi` connect `Community 2` to `Community 0`, `Community 3`, `Community 4`?",
+      "why": "High betweenness centrality (0.037) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `coralSchema`, `FIELD_LABELS`, `STATUS_COLORS` to the rest of the system?",
+      "why": "14 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 1` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.14 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

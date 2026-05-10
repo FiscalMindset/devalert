@@ -1,0 +1,203 @@
+.source-grid-section {
+  padding: 32px;
+}
+
+.source-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.source-grid-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary, #fff);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.source-grid-add {
+  background: none;
+  border: 1px solid var(--accent, #00FFB2);
+  color: var(--accent, #00FFB2);
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.source-grid-add:hover {
+  background: rgba(0, 255, 178, 0.08);
+  box-shadow: 0 0 12px rgba(0, 255, 178, 0.2);
+}
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.source-card {
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  padding: 16px;
+  transition: all 0.2s;
+}
+
+.source-card:hover {
+  border-color: rgba(0, 255, 178, 0.3);
+  box-shadow: 0 0 20px rgba(0, 255, 178, 0.06);
+}
+
+.source-card-top {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.source-card-icon {
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.source-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.source-card-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.source-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #fff);
+}
+
+.source-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.source-badge.custom {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3B82F6;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.source-badge.bounty {
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.source-card-desc {
+  font-size: 12px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.5));
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.source-card-meta {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.45));
+}
+
+.source-card-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: capitalize;
+}
+
+.source-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.source-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.source-toggle {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.source-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.source-toggle-track {
+  position: absolute;
+  inset: 0;
+  background: var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.source-toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--text-secondary, rgba(255, 255, 255, 0.5));
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.source-toggle input:checked + .source-toggle-track {
+  background: rgba(0, 255, 178, 0.3);
+}
+
+.source-toggle input:checked + .source-toggle-track::after {
+  transform: translateX(16px);
+  background: var(--accent, #00FFB2);
+}
+
+.source-btn {
+  background: none;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.5));
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.source-btn:hover {
+  border-color: var(--accent, #00FFB2);
+  color: var(--accent, #00FFB2);
+}

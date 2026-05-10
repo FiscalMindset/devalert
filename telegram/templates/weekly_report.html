@@ -1,0 +1,16 @@
+<b>📊 DevAlert Weekly Report</b>
+<i>{{ week_start }} — {{ week_end }}</i>
+
+<b>📈 Summary</b>
+• Total items found: <b>{{ total_items }}</b>
+• Top sources: {{ top_sources }}
+• Most active tags: {{ top_tags }}
+
+<b>🏆 Top 10 Items</b>
+{% for item in top_10 %}
+{{ loop.index }}. {% if item.relevance == 'high' %}🟢{% elif item.relevance == 'medium' %}🟡{% else %}🔴{% endif %} <a href="{{ item.url }}">{{ item.title }}</a> <i>({{ item.score }})</i>
+{% endfor %}
+
+---
+👋 See you next week! — <b>DevAlert</b>
+<i>Powered by DevAlert</i>

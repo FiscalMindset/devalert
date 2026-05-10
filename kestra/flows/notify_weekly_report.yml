@@ -1,0 +1,15 @@
+id: notify_weekly_report
+namespace: devalert.notify
+description: "Sends weekly report on Monday"
+triggers:
+  - id: monday_digest
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 8 * * *"
+    conditions:
+      - type: io.kestra.plugin.core.condition.DayWeek
+        date: "{{ trigger.date }}"
+        dayOfWeek: MONDAY
+tasks:
+  - id: send_report
+    type: io.kestra.plugin.core.log.Log
+    message: "Sending weekly report!"

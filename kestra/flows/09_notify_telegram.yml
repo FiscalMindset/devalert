@@ -1,0 +1,35 @@
+id: notify_telegram
+namespace: devalert.notify
+description: Send notifications to Telegram
+revision: 1
+inputs:
+  - name: items
+    type: JSON
+    required: true
+  - name: digest_type
+    type: STRING
+    required: true
+tasks:
+  - id: build_message
+    type: io.kestra.plugin.core.log.Log
+    message: "Built HTML digest message from {{ inputs.items | length }} items"
+  - id: write_kv
+    type: io.kestra.plugin.core.kv.Set
+    key: "devalert:filtered_items"
+    value: "{{ inputs.items }}"
+    ttl: PT12H
+  - id: send_digest
+    type: io.kestra.plugin.core.http.Request
+    uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
+    method: POST
+    contentType: application/json
+    body: |
+      {
+        "chat_id": "{{ secret('TELEGRAM_CHAT_ID') }}",
+        "parse_mode": "HTML",
+        "text": "<b>DevAlert {{ inputs.digest_type | default('Digest') }}</b><br>Total items: {{ inputs.items | length }}<br>{% for item in inputs.items %}• {{ item.title | default(item.name | default('Untitled')) | replace('"', '&quot;') }}<br>{% endfor %}"
+      }
+  - id: log_sent
+    type: io.kestra.plugin.core.log.Log
+    message: "Telegram notification sent"
+

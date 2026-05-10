@@ -1,0 +1,25 @@
+id: failure_alert
+namespace: devalert.system
+description: "Triggered by any flow failure in devalert namespace"
+triggers:
+  - id: alert_on_any_failure
+    type: io.kestra.plugin.core.trigger.Flow
+    states: [FAILED]
+    preconditions:
+      id: devalert_namespace
+      where:
+        - id: namespace_filter
+          filters:
+            - field: NAMESPACE
+              type: STARTS_WITH
+              value: devalert
+tasks:
+  - id: alert_handler
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: devalert.system
+    flowId: send_failure_alert
+    inputs:
+      flow_id: "{{ flow.id }}"
+      namespace: "{{ flow.namespace }}"
+      execution_id: "{{ execution.id }}"
+      error_message: "Flow failed"

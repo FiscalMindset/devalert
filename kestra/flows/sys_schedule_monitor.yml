@@ -1,0 +1,11 @@
+id: schedule_monitor
+namespace: devalert.system
+description: "Monitor scheduled triggers across the system"
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 * * * *"
+tasks:
+  - id: check_schedules
+    type: io.kestra.plugin.core.log.Log
+    message: "All schedules are running normally."

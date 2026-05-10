@@ -1,0 +1,133 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height, 56px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(6, 11, 20, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent, #00FFB2);
+  border-radius: 50%;
+  position: relative;
+}
+
+.navbar-logo-icon::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent, #00FFB2);
+  opacity: 0.4;
+  animation: navbar-pulse 2s ease-in-out infinite;
+}
+
+@keyframes navbar-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.15); }
+}
+
+.navbar-logo {
+  font-family: 'Clash Display', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent, #00FFB2);
+  letter-spacing: -0.02em;
+}
+
+.navbar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navbar-breadcrumb {
+  font-size: 13px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.5));
+  letter-spacing: 0.03em;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-notification {
+  position: relative;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.navbar-bell {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--text-secondary, rgba(255, 255, 255, 0.5));
+  border-radius: 2px 2px 4px 4px;
+  position: relative;
+}
+
+.navbar-bell::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 4px;
+  background: var(--text-secondary, rgba(255, 255, 255, 0.5));
+  border-radius: 1px;
+}
+
+.navbar-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--alert, #FF4D6D);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.navbar-model {
+  font-size: 11px;
+  color: var(--accent, #00FFB2);
+  background: rgba(0, 255, 178, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 255, 178, 0.2);
+  font-weight: 500;
+}
+
+.navbar-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent, #00FFB2), var(--alert, #FF4D6D));
+  cursor: pointer;
+}

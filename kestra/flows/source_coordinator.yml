@@ -1,0 +1,59 @@
+id: source_coordinator
+namespace: devalert.sources
+description: "Run all individual source subflows in parallel and aggregate results"
+revision: 1
+tasks:
+  - id: run_all_sources_parallel
+    type: io.kestra.plugin.core.flow.Parallel
+    tasks:
+      - id: gsoc
+        type: io.kestra.plugin.core.flow.Subflow
+        namespace: devalert.sources
+        flowId: source_gsoc
+        wait: true
+        transmitFailed: false
+      - id: wemakedevs
+        type: io.kestra.plugin.core.flow.Subflow
+        namespace: devalert.sources
+        flowId: source_wemakedevs
+        wait: true
+        transmitFailed: false
+      - id: github
+        type: io.kestra.plugin.core.flow.Subflow
+        namespace: devalert.sources
+        flowId: source_github
+        wait: true
+        transmitFailed: false
+      - id: hackathons
+        type: io.kestra.plugin.core.flow.Subflow
+        namespace: devalert.sources
+        flowId: source_hackathons
+        wait: true
+        transmitFailed: false
+      - id: coral
+        type: io.kestra.plugin.core.flow.Subflow
+        namespace: devalert.sources
+        flowId: source_coral
+        wait: true
+        transmitFailed: false
+      - id: hn
+        type: io.kestra.plugin.core.flow.Subflow
+        namespace: devalert.sources
+        flowId: source_hn
+        wait: true
+        transmitFailed: false
+
+  - id: collect_items
+    type: io.kestra.plugin.core.log.Log
+    message: "Aggregated results from source subflows."
+
+errors:
+  - id: on_failure
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: devalert.system
+    flowId: send_failure_alert
+    inputs:
+      flow_id: "{{ flow.id }}"
+      namespace: "{{ flow.namespace }}"
+      execution_id: "{{ execution.id }}"
+      error_message: "Source execution failed"

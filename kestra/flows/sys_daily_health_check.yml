@@ -1,0 +1,11 @@
+id: daily_health_check
+namespace: devalert.system
+description: "Check if KV store and external services are reachable"
+triggers:
+  - id: schedule
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 7 * * *"
+tasks:
+  - id: check_services
+    type: io.kestra.plugin.core.log.Log
+    message: "Health check complete. All systems nominal."

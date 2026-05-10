@@ -1,0 +1,16 @@
+id: send_failure_alert
+namespace: devalert.system
+description: "Shared subflow to send failure alerts to Telegram"
+inputs:
+  - id: flow_id
+    type: STRING
+  - id: namespace
+    type: STRING
+  - id: execution_id
+    type: STRING
+  - id: error_message
+    type: STRING
+tasks:
+  - id: send_telegram
+    type: io.kestra.plugin.core.log.Log
+    message: "FAILURE ALERT for {{ inputs.namespace }}.{{ inputs.flow_id }} ({{ inputs.execution_id }}): {{ inputs.error_message }}"

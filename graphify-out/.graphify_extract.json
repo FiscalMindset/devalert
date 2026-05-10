@@ -1,0 +1,2114 @@
+{
+  "nodes": [
+    {
+      "id": "vite_config_js",
+      "label": "vite.config.js",
+      "file_type": "code",
+      "source_file": "vite.config.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_app_jsx",
+      "label": "App.jsx",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_app_app",
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_router_jsx",
+      "label": "router.jsx",
+      "file_type": "code",
+      "source_file": "src/router.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_router_router",
+      "label": "Router()",
+      "file_type": "code",
+      "source_file": "src/router.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_main_jsx",
+      "label": "main.jsx",
+      "file_type": "code",
+      "source_file": "src/main.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_hooks_usenotifications_js",
+      "label": "useNotifications.js",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "hooks_usenotifications_loadfromstorage",
+      "label": "loadFromStorage()",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "hooks_usenotifications_savetostorage",
+      "label": "saveToStorage()",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L16"
+    },
+    {
+      "id": "hooks_usenotifications_usenotifications",
+      "label": "useNotifications()",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L24"
+    },
+    {
+      "id": "src_utils_kestraapi_js",
+      "label": "kestraApi.js",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "utils_kestraapi_buildquerystring",
+      "label": "buildQueryString()",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "utils_kestraapi_request",
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L14"
+    },
+    {
+      "id": "utils_kestraapi_kestraapi",
+      "label": "kestraApi",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L34"
+    },
+    {
+      "id": "src_utils_sourceschema_js",
+      "label": "sourceSchema.js",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "utils_sourceschema_coralschema",
+      "label": "coralSchema",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "utils_sourceschema_field_labels",
+      "label": "FIELD_LABELS",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L18"
+    },
+    {
+      "id": "utils_sourceschema_validatesourcespec",
+      "label": "validateSourceSpec()",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L26"
+    },
+    {
+      "id": "utils_sourceschema_crontohuman",
+      "label": "cronToHuman()",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L77"
+    },
+    {
+      "id": "utils_sourceschema_generateflowyaml",
+      "label": "generateFlowYaml()",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L115"
+    },
+    {
+      "id": "src_utils_formatters_js",
+      "label": "formatters.js",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "utils_formatters_formattimestamp",
+      "label": "formatTimestamp()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "utils_formatters_formatduration",
+      "label": "formatDuration()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L21"
+    },
+    {
+      "id": "utils_formatters_formatbytes",
+      "label": "formatBytes()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L36"
+    },
+    {
+      "id": "utils_formatters_timeago",
+      "label": "timeAgo()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L45"
+    },
+    {
+      "id": "utils_formatters_countdown",
+      "label": "countdown()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L67"
+    },
+    {
+      "id": "utils_formatters_truncate",
+      "label": "truncate()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L84"
+    },
+    {
+      "id": "utils_formatters_status_colors",
+      "label": "STATUS_COLORS",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L90"
+    },
+    {
+      "id": "utils_formatters_status_icons",
+      "label": "STATUS_ICONS",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L102"
+    },
+    {
+      "id": "utils_formatters_statuscolor",
+      "label": "statusColor()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L114"
+    },
+    {
+      "id": "utils_formatters_statusicon",
+      "label": "statusIcon()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L118"
+    },
+    {
+      "id": "utils_formatters_formatrelevance",
+      "label": "formatRelevance()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L122"
+    },
+    {
+      "id": "utils_formatters_log_level_colors",
+      "label": "LOG_LEVEL_COLORS",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L129"
+    },
+    {
+      "id": "utils_formatters_formatloglevel",
+      "label": "formatLogLevel()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L138"
+    },
+    {
+      "id": "src_components_navbar_navbar_jsx",
+      "label": "Navbar.jsx",
+      "file_type": "code",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "navbar_navbar_navbar",
+      "label": "Navbar()",
+      "file_type": "code",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_components_dashboard_dashboard_jsx",
+      "label": "Dashboard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "dashboard_dashboard_statcard",
+      "label": "StatCard()",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "dashboard_dashboard_notificationmini",
+      "label": "NotificationMini()",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L20"
+    },
+    {
+      "id": "dashboard_dashboard_dashboard",
+      "label": "Dashboard()",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L33"
+    },
+    {
+      "id": "src_components_notificationfeed_notificationfeed_jsx",
+      "label": "NotificationFeed.jsx",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "notificationfeed_notificationfeed_tabs",
+      "label": "TABS",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "notificationfeed_notificationfeed_notificationfeed",
+      "label": "NotificationFeed()",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "src_components_notificationfeed_notificationcard_jsx",
+      "label": "NotificationCard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "notificationfeed_notificationcard_type_colors",
+      "label": "TYPE_COLORS",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "notificationfeed_notificationcard_relevance_icons",
+      "label": "RELEVANCE_ICONS",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L9"
+    },
+    {
+      "id": "notificationfeed_notificationcard_timeago",
+      "label": "timeAgo()",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L11"
+    },
+    {
+      "id": "notificationfeed_notificationcard_notificationcard",
+      "label": "NotificationCard()",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L22"
+    },
+    {
+      "id": "src_components_sourcegrid_sourcegrid_jsx",
+      "label": "SourceGrid.jsx",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "sourcegrid_sourcegrid_visual_sources",
+      "label": "VISUAL_SOURCES",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "sourcegrid_sourcegrid_sourcegrid",
+      "label": "SourceGrid()",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_components_sourcegrid_sourcecard_jsx",
+      "label": "SourceCard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "sourcegrid_sourcecard_status_dot",
+      "label": "STATUS_DOT",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "sourcegrid_sourcecard_sourcecard",
+      "label": "SourceCard()",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "label": "CustomSourceBuilder.jsx",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "customsourcebuilder_customsourcebuilder_extraction_fields",
+      "label": "EXTRACTION_FIELDS",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "customsourcebuilder_customsourcebuilder_crontohuman",
+      "label": "cronToHuman()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L14"
+    },
+    {
+      "id": "customsourcebuilder_customsourcebuilder_validatesourcespec",
+      "label": "validateSourceSpec()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L23"
+    },
+    {
+      "id": "customsourcebuilder_customsourcebuilder_customsourcebuilder",
+      "label": "CustomSourceBuilder()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L31"
+    },
+    {
+      "id": "src_components_customsourcebuilder_sourcepreview_jsx",
+      "label": "SourcePreview.jsx",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/SourcePreview.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "customsourcebuilder_sourcepreview_sourcepreview",
+      "label": "SourcePreview()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/SourcePreview.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "src_components_modelselector_modelselector_jsx",
+      "label": "ModelSelector.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "modelselector_modelselector_models",
+      "label": "MODELS",
+      "file_type": "code",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "modelselector_modelselector_modelselector",
+      "label": "ModelSelector()",
+      "file_type": "code",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L37"
+    },
+    {
+      "id": "src_components_preferencepanel_preferencepanel_jsx",
+      "label": "PreferencePanel.jsx",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "preferencepanel_preferencepanel_skill_levels",
+      "label": "SKILL_LEVELS",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "preferencepanel_preferencepanel_digest_intervals",
+      "label": "DIGEST_INTERVALS",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "preferencepanel_preferencepanel_preferencepanel",
+      "label": "PreferencePanel()",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L13"
+    },
+    {
+      "id": "src_components_kestralink_kestralink_jsx",
+      "label": "KestraLink.jsx",
+      "file_type": "code",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "kestralink_kestralink_kestralink",
+      "label": "KestraLink()",
+      "file_type": "code",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_components_kestraembed_kestraembed_jsx",
+      "label": "KestraEmbed.jsx",
+      "file_type": "code",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "kestraembed_kestraembed_kestraembed",
+      "label": "KestraEmbed()",
+      "file_type": "code",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_pages_home_jsx",
+      "label": "Home.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_home_home",
+      "label": "Home()",
+      "file_type": "code",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "src_pages_sources_jsx",
+      "label": "Sources.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_sources_sources",
+      "label": "Sources()",
+      "file_type": "code",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_pages_preferences_jsx",
+      "label": "Preferences.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_preferences_preferences",
+      "label": "Preferences()",
+      "file_type": "code",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "src_pages_kestracontrol_jsx",
+      "label": "KestraControl.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_kestracontrol_kestracontrol",
+      "label": "KestraControl()",
+      "file_type": "code",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "src_stores_kestrastore_js",
+      "label": "kestraStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "stores_kestrastore_usekestrastore",
+      "label": "useKestraStore",
+      "file_type": "code",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_stores_notificationstore_js",
+      "label": "notificationStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "stores_notificationstore_usenotificationstore",
+      "label": "useNotificationStore",
+      "file_type": "code",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_stores_preferencestore_js",
+      "label": "preferenceStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "stores_preferencestore_usepreferencestore",
+      "label": "usePreferenceStore",
+      "file_type": "code",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_stores_sourcestore_js",
+      "label": "sourceStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "stores_sourcestore_usesourcestore",
+      "label": "useSourceStore",
+      "file_type": "code",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L4"
+    }
+  ],
+  "edges": [
+    {
+      "source": "vite_config_js",
+      "target": "vite",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "vite.config.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "vite_config_js",
+      "target": "plugin_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "vite.config.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_components_navbar_navbar_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_pages_home_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_pages_sources_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_pages_preferences_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_pages_kestracontrol_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_components_notificationfeed_notificationfeed_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_stores_notificationstore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "stores_notificationstore_usenotificationstore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_stores_kestrastore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "stores_kestrastore_usekestrastore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_styles_global_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_styles_theme_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_styles_animations_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_jsx",
+      "target": "src_app_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_router_jsx",
+      "target": "react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/router.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_router_jsx",
+      "target": "src_app_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/router.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_router_jsx",
+      "target": "src_router_router",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/router.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "client",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main_jsx",
+      "target": "src_router_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_hooks_usenotifications_js",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_hooks_usenotifications_js",
+      "target": "hooks_usenotifications_loadfromstorage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_hooks_usenotifications_js",
+      "target": "hooks_usenotifications_savetostorage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "src_hooks_usenotifications_js",
+      "target": "hooks_usenotifications_usenotifications",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_kestraapi_js",
+      "target": "utils_kestraapi_buildquerystring",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_kestraapi_js",
+      "target": "utils_kestraapi_request",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_kestraapi_js",
+      "target": "utils_kestraapi_kestraapi",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_coralschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_field_labels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_validatesourcespec",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_crontohuman",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L77",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_generateflowyaml",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L115",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formattimestamp",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatduration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatbytes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_timeago",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_countdown",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_truncate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L84",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_status_colors",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L90",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_status_icons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L102",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_statuscolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L114",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_statusicon",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L118",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatrelevance",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L122",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_log_level_colors",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L129",
+      "weight": 1.0
+    },
+    {
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatloglevel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L138",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "src_stores_notificationstore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "stores_notificationstore_usenotificationstore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "src_components_kestralink_kestralink_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_navbar_navbar_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "navbar_navbar_navbar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "src_stores_kestrastore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "stores_kestrastore_usekestrastore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "src_stores_notificationstore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "stores_notificationstore_usenotificationstore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_dashboard_dashboard_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "dashboard_dashboard_statcard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "dashboard_dashboard_notificationmini",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "dashboard_dashboard_dashboard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "src_components_notificationfeed_notificationcard_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_notificationfeed_notificationfeed_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "notificationfeed_notificationfeed_tabs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "notificationfeed_notificationfeed_notificationfeed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_notificationfeed_notificationfeed_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_type_colors",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_relevance_icons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_timeago",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_notificationcard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "notificationfeed_notificationcard_notificationcard",
+      "target": "notificationfeed_notificationcard_timeago",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "src_stores_sourcestore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "stores_sourcestore_usesourcestore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "src_components_sourcegrid_sourcecard_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_sourcegrid_sourcegrid_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "sourcegrid_sourcegrid_visual_sources",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "sourcegrid_sourcegrid_sourcegrid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcecard_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_sourcegrid_sourcegrid_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcecard_jsx",
+      "target": "sourcegrid_sourcecard_status_dot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_sourcegrid_sourcecard_jsx",
+      "target": "sourcegrid_sourcecard_sourcecard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "src_utils_kestraapi_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "utils_kestraapi_kestraapi",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "src_components_customsourcebuilder_sourcepreview_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_customsourcebuilder_customsourcebuilder_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_extraction_fields",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_crontohuman",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_validatesourcespec",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_customsourcebuilder",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "customsourcebuilder_customsourcebuilder_customsourcebuilder",
+      "target": "customsourcebuilder_customsourcebuilder_crontohuman",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L105",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_sourcepreview_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/SourcePreview.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_customsourcebuilder_sourcepreview_jsx",
+      "target": "customsourcebuilder_sourcepreview_sourcepreview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/SourcePreview.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_modelselector_modelselector_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_modelselector_modelselector_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_modelselector_modelselector_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_modelselector_modelselector_jsx",
+      "target": "modelselector_modelselector_models",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_modelselector_modelselector_jsx",
+      "target": "modelselector_modelselector_modelselector",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "src_stores_preferencestore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "stores_preferencestore_usepreferencestore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_preferencepanel_preferencepanel_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "preferencepanel_preferencepanel_skill_levels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "preferencepanel_preferencepanel_digest_intervals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "preferencepanel_preferencepanel_preferencepanel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "src_stores_kestrastore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "stores_kestrastore_usekestrastore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_kestralink_kestralink_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "kestralink_kestralink_kestralink",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestraembed_kestraembed_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestraembed_kestraembed_jsx",
+      "target": "volumes_algsoch_devalert_frontend_src_components_kestraembed_kestraembed_css",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_components_kestraembed_kestraembed_jsx",
+      "target": "kestraembed_kestraembed_kestraembed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "src_components_dashboard_dashboard_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_home_jsx",
+      "target": "pages_home_home",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_sources_jsx",
+      "target": "src_components_sourcegrid_sourcegrid_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_sources_jsx",
+      "target": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_sources_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_sources_jsx",
+      "target": "pages_sources_sources",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_preferences_jsx",
+      "target": "src_components_modelselector_modelselector_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_preferences_jsx",
+      "target": "src_components_preferencepanel_preferencepanel_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_preferences_jsx",
+      "target": "src_stores_preferencestore_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_preferences_jsx",
+      "target": "stores_preferencestore_usepreferencestore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_preferences_jsx",
+      "target": "react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_preferences_jsx",
+      "target": "pages_preferences_preferences",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_kestracontrol_jsx",
+      "target": "src_components_kestralink_kestralink_jsx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_pages_kestracontrol_jsx",
+      "target": "pages_kestracontrol_kestracontrol",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_kestrastore_js",
+      "target": "zustand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_kestrastore_js",
+      "target": "src_utils_kestraapi_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_kestrastore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_kestrastore_js",
+      "target": "stores_kestrastore_usekestrastore",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_notificationstore_js",
+      "target": "zustand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_notificationstore_js",
+      "target": "src_utils_kestraapi_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_notificationstore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_notificationstore_js",
+      "target": "stores_notificationstore_usenotificationstore",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_preferencestore_js",
+      "target": "zustand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_preferencestore_js",
+      "target": "src_utils_kestraapi_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_preferencestore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_preferencestore_js",
+      "target": "stores_preferencestore_usepreferencestore",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_sourcestore_js",
+      "target": "zustand",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_sourcestore_js",
+      "target": "src_utils_kestraapi_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_sourcestore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_stores_sourcestore_js",
+      "target": "stores_sourcestore_usesourcestore",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
+      "target": "stores_notificationstore_usenotificationstore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.jsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
+      "target": "stores_kestrastore_usekestrastore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.jsx",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "navbar_navbar_navbar",
+      "target": "stores_notificationstore_usenotificationstore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboard",
+      "target": "stores_kestrastore_usekestrastore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboard",
+      "target": "stores_notificationstore_usenotificationstore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "sourcegrid_sourcegrid_sourcegrid",
+      "target": "stores_sourcestore_usesourcestore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "preferencepanel_preferencepanel_preferencepanel",
+      "target": "stores_preferencestore_usepreferencestore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "kestralink_kestralink_kestralink",
+      "target": "stores_kestrastore_usekestrastore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "pages_preferences_preferences",
+      "target": "stores_preferencestore_usepreferencestore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L7",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

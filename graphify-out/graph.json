@@ -1,0 +1,2029 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "vite.config.js",
+      "file_type": "code",
+      "source_file": "vite.config.js",
+      "source_location": "L1",
+      "id": "vite_config_js",
+      "community": 10,
+      "norm_label": "vite.config.js"
+    },
+    {
+      "label": "App.jsx",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": "L1",
+      "id": "src_app_jsx",
+      "community": 0,
+      "norm_label": "app.jsx"
+    },
+    {
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": "L15",
+      "id": "src_app_app",
+      "community": 0,
+      "norm_label": "app()"
+    },
+    {
+      "label": "router.jsx",
+      "file_type": "code",
+      "source_file": "src/router.jsx",
+      "source_location": "L1",
+      "id": "src_router_jsx",
+      "community": 8,
+      "norm_label": "router.jsx"
+    },
+    {
+      "label": "Router()",
+      "file_type": "code",
+      "source_file": "src/router.jsx",
+      "source_location": "L4",
+      "id": "src_router_router",
+      "community": 8,
+      "norm_label": "router()"
+    },
+    {
+      "label": "main.jsx",
+      "file_type": "code",
+      "source_file": "src/main.jsx",
+      "source_location": "L1",
+      "id": "src_main_jsx",
+      "community": 8,
+      "norm_label": "main.jsx"
+    },
+    {
+      "label": "useNotifications.js",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L1",
+      "id": "src_hooks_usenotifications_js",
+      "community": 7,
+      "norm_label": "usenotifications.js"
+    },
+    {
+      "label": "loadFromStorage()",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L7",
+      "id": "hooks_usenotifications_loadfromstorage",
+      "community": 7,
+      "norm_label": "loadfromstorage()"
+    },
+    {
+      "label": "saveToStorage()",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L16",
+      "id": "hooks_usenotifications_savetostorage",
+      "community": 7,
+      "norm_label": "savetostorage()"
+    },
+    {
+      "label": "useNotifications()",
+      "file_type": "code",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L24",
+      "id": "hooks_usenotifications_usenotifications",
+      "community": 7,
+      "norm_label": "usenotifications()"
+    },
+    {
+      "label": "kestraApi.js",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L1",
+      "id": "src_utils_kestraapi_js",
+      "community": 2,
+      "norm_label": "kestraapi.js"
+    },
+    {
+      "label": "buildQueryString()",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L3",
+      "id": "utils_kestraapi_buildquerystring",
+      "community": 2,
+      "norm_label": "buildquerystring()"
+    },
+    {
+      "label": "request()",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L14",
+      "id": "utils_kestraapi_request",
+      "community": 2,
+      "norm_label": "request()"
+    },
+    {
+      "label": "kestraApi",
+      "file_type": "code",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L34",
+      "id": "utils_kestraapi_kestraapi",
+      "community": 2,
+      "norm_label": "kestraapi"
+    },
+    {
+      "label": "sourceSchema.js",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L1",
+      "id": "src_utils_sourceschema_js",
+      "community": 6,
+      "norm_label": "sourceschema.js"
+    },
+    {
+      "label": "coralSchema",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L1",
+      "id": "utils_sourceschema_coralschema",
+      "community": 6,
+      "norm_label": "coralschema"
+    },
+    {
+      "label": "FIELD_LABELS",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L18",
+      "id": "utils_sourceschema_field_labels",
+      "community": 6,
+      "norm_label": "field_labels"
+    },
+    {
+      "label": "validateSourceSpec()",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L26",
+      "id": "utils_sourceschema_validatesourcespec",
+      "community": 6,
+      "norm_label": "validatesourcespec()"
+    },
+    {
+      "label": "cronToHuman()",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L77",
+      "id": "utils_sourceschema_crontohuman",
+      "community": 6,
+      "norm_label": "crontohuman()"
+    },
+    {
+      "label": "generateFlowYaml()",
+      "file_type": "code",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L115",
+      "id": "utils_sourceschema_generateflowyaml",
+      "community": 6,
+      "norm_label": "generateflowyaml()"
+    },
+    {
+      "label": "formatters.js",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L1",
+      "id": "src_utils_formatters_js",
+      "community": 1,
+      "norm_label": "formatters.js"
+    },
+    {
+      "label": "formatTimestamp()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L1",
+      "id": "utils_formatters_formattimestamp",
+      "community": 1,
+      "norm_label": "formattimestamp()"
+    },
+    {
+      "label": "formatDuration()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L21",
+      "id": "utils_formatters_formatduration",
+      "community": 1,
+      "norm_label": "formatduration()"
+    },
+    {
+      "label": "formatBytes()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L36",
+      "id": "utils_formatters_formatbytes",
+      "community": 1,
+      "norm_label": "formatbytes()"
+    },
+    {
+      "label": "timeAgo()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L45",
+      "id": "utils_formatters_timeago",
+      "community": 1,
+      "norm_label": "timeago()"
+    },
+    {
+      "label": "countdown()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L67",
+      "id": "utils_formatters_countdown",
+      "community": 1,
+      "norm_label": "countdown()"
+    },
+    {
+      "label": "truncate()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L84",
+      "id": "utils_formatters_truncate",
+      "community": 1,
+      "norm_label": "truncate()"
+    },
+    {
+      "label": "STATUS_COLORS",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L90",
+      "id": "utils_formatters_status_colors",
+      "community": 1,
+      "norm_label": "status_colors"
+    },
+    {
+      "label": "STATUS_ICONS",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L102",
+      "id": "utils_formatters_status_icons",
+      "community": 1,
+      "norm_label": "status_icons"
+    },
+    {
+      "label": "statusColor()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L114",
+      "id": "utils_formatters_statuscolor",
+      "community": 1,
+      "norm_label": "statuscolor()"
+    },
+    {
+      "label": "statusIcon()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L118",
+      "id": "utils_formatters_statusicon",
+      "community": 1,
+      "norm_label": "statusicon()"
+    },
+    {
+      "label": "formatRelevance()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L122",
+      "id": "utils_formatters_formatrelevance",
+      "community": 1,
+      "norm_label": "formatrelevance()"
+    },
+    {
+      "label": "LOG_LEVEL_COLORS",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L129",
+      "id": "utils_formatters_log_level_colors",
+      "community": 1,
+      "norm_label": "log_level_colors"
+    },
+    {
+      "label": "formatLogLevel()",
+      "file_type": "code",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L138",
+      "id": "utils_formatters_formatloglevel",
+      "community": 1,
+      "norm_label": "formatloglevel()"
+    },
+    {
+      "label": "Navbar.jsx",
+      "file_type": "code",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L1",
+      "id": "src_components_navbar_navbar_jsx",
+      "community": 0,
+      "norm_label": "navbar.jsx"
+    },
+    {
+      "label": "Navbar()",
+      "file_type": "code",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L5",
+      "id": "navbar_navbar_navbar",
+      "community": 0,
+      "norm_label": "navbar()"
+    },
+    {
+      "label": "Dashboard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L1",
+      "id": "src_components_dashboard_dashboard_jsx",
+      "community": 0,
+      "norm_label": "dashboard.jsx"
+    },
+    {
+      "label": "StatCard()",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L6",
+      "id": "dashboard_dashboard_statcard",
+      "community": 0,
+      "norm_label": "statcard()"
+    },
+    {
+      "label": "NotificationMini()",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L20",
+      "id": "dashboard_dashboard_notificationmini",
+      "community": 0,
+      "norm_label": "notificationmini()"
+    },
+    {
+      "label": "Dashboard()",
+      "file_type": "code",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L33",
+      "id": "dashboard_dashboard_dashboard",
+      "community": 0,
+      "norm_label": "dashboard()"
+    },
+    {
+      "label": "NotificationFeed.jsx",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L1",
+      "id": "src_components_notificationfeed_notificationfeed_jsx",
+      "community": 5,
+      "norm_label": "notificationfeed.jsx"
+    },
+    {
+      "label": "TABS",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L5",
+      "id": "notificationfeed_notificationfeed_tabs",
+      "community": 5,
+      "norm_label": "tabs"
+    },
+    {
+      "label": "NotificationFeed()",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L7",
+      "id": "notificationfeed_notificationfeed_notificationfeed",
+      "community": 5,
+      "norm_label": "notificationfeed()"
+    },
+    {
+      "label": "NotificationCard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L1",
+      "id": "src_components_notificationfeed_notificationcard_jsx",
+      "community": 5,
+      "norm_label": "notificationcard.jsx"
+    },
+    {
+      "label": "TYPE_COLORS",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L3",
+      "id": "notificationfeed_notificationcard_type_colors",
+      "community": 5,
+      "norm_label": "type_colors"
+    },
+    {
+      "label": "RELEVANCE_ICONS",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L9",
+      "id": "notificationfeed_notificationcard_relevance_icons",
+      "community": 5,
+      "norm_label": "relevance_icons"
+    },
+    {
+      "label": "timeAgo()",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L11",
+      "id": "notificationfeed_notificationcard_timeago",
+      "community": 5,
+      "norm_label": "timeago()"
+    },
+    {
+      "label": "NotificationCard()",
+      "file_type": "code",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L22",
+      "id": "notificationfeed_notificationcard_notificationcard",
+      "community": 5,
+      "norm_label": "notificationcard()"
+    },
+    {
+      "label": "SourceGrid.jsx",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L1",
+      "id": "src_components_sourcegrid_sourcegrid_jsx",
+      "community": 4,
+      "norm_label": "sourcegrid.jsx"
+    },
+    {
+      "label": "VISUAL_SOURCES",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L6",
+      "id": "sourcegrid_sourcegrid_visual_sources",
+      "community": 4,
+      "norm_label": "visual_sources"
+    },
+    {
+      "label": "SourceGrid()",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L15",
+      "id": "sourcegrid_sourcegrid_sourcegrid",
+      "community": 4,
+      "norm_label": "sourcegrid()"
+    },
+    {
+      "label": "SourceCard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L1",
+      "id": "src_components_sourcegrid_sourcecard_jsx",
+      "community": 4,
+      "norm_label": "sourcecard.jsx"
+    },
+    {
+      "label": "STATUS_DOT",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L3",
+      "id": "sourcegrid_sourcecard_status_dot",
+      "community": 4,
+      "norm_label": "status_dot"
+    },
+    {
+      "label": "SourceCard()",
+      "file_type": "code",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L5",
+      "id": "sourcegrid_sourcecard_sourcecard",
+      "community": 4,
+      "norm_label": "sourcecard()"
+    },
+    {
+      "label": "CustomSourceBuilder.jsx",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L1",
+      "id": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "community": 2,
+      "norm_label": "customsourcebuilder.jsx"
+    },
+    {
+      "label": "EXTRACTION_FIELDS",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L6",
+      "id": "customsourcebuilder_customsourcebuilder_extraction_fields",
+      "community": 2,
+      "norm_label": "extraction_fields"
+    },
+    {
+      "label": "cronToHuman()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L14",
+      "id": "customsourcebuilder_customsourcebuilder_crontohuman",
+      "community": 2,
+      "norm_label": "crontohuman()"
+    },
+    {
+      "label": "validateSourceSpec()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L23",
+      "id": "customsourcebuilder_customsourcebuilder_validatesourcespec",
+      "community": 2,
+      "norm_label": "validatesourcespec()"
+    },
+    {
+      "label": "CustomSourceBuilder()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L31",
+      "id": "customsourcebuilder_customsourcebuilder_customsourcebuilder",
+      "community": 2,
+      "norm_label": "customsourcebuilder()"
+    },
+    {
+      "label": "SourcePreview.jsx",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/SourcePreview.jsx",
+      "source_location": "L1",
+      "id": "src_components_customsourcebuilder_sourcepreview_jsx",
+      "community": 2,
+      "norm_label": "sourcepreview.jsx"
+    },
+    {
+      "label": "SourcePreview()",
+      "file_type": "code",
+      "source_file": "src/components/CustomSourceBuilder/SourcePreview.jsx",
+      "source_location": "L3",
+      "id": "customsourcebuilder_sourcepreview_sourcepreview",
+      "community": 2,
+      "norm_label": "sourcepreview()"
+    },
+    {
+      "label": "ModelSelector.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L1",
+      "id": "src_components_modelselector_modelselector_jsx",
+      "community": 3,
+      "norm_label": "modelselector.jsx"
+    },
+    {
+      "label": "MODELS",
+      "file_type": "code",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L4",
+      "id": "modelselector_modelselector_models",
+      "community": 3,
+      "norm_label": "models"
+    },
+    {
+      "label": "ModelSelector()",
+      "file_type": "code",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L37",
+      "id": "modelselector_modelselector_modelselector",
+      "community": 3,
+      "norm_label": "modelselector()"
+    },
+    {
+      "label": "PreferencePanel.jsx",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L1",
+      "id": "src_components_preferencepanel_preferencepanel_jsx",
+      "community": 3,
+      "norm_label": "preferencepanel.jsx"
+    },
+    {
+      "label": "SKILL_LEVELS",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L5",
+      "id": "preferencepanel_preferencepanel_skill_levels",
+      "community": 3,
+      "norm_label": "skill_levels"
+    },
+    {
+      "label": "DIGEST_INTERVALS",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L6",
+      "id": "preferencepanel_preferencepanel_digest_intervals",
+      "community": 3,
+      "norm_label": "digest_intervals"
+    },
+    {
+      "label": "PreferencePanel()",
+      "file_type": "code",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L13",
+      "id": "preferencepanel_preferencepanel_preferencepanel",
+      "community": 3,
+      "norm_label": "preferencepanel()"
+    },
+    {
+      "label": "KestraLink.jsx",
+      "file_type": "code",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L1",
+      "id": "src_components_kestralink_kestralink_jsx",
+      "community": 0,
+      "norm_label": "kestralink.jsx"
+    },
+    {
+      "label": "KestraLink()",
+      "file_type": "code",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L5",
+      "id": "kestralink_kestralink_kestralink",
+      "community": 0,
+      "norm_label": "kestralink()"
+    },
+    {
+      "label": "KestraEmbed.jsx",
+      "file_type": "code",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L1",
+      "id": "src_components_kestraembed_kestraembed_jsx",
+      "community": 9,
+      "norm_label": "kestraembed.jsx"
+    },
+    {
+      "label": "KestraEmbed()",
+      "file_type": "code",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L4",
+      "id": "kestraembed_kestraembed_kestraembed",
+      "community": 9,
+      "norm_label": "kestraembed()"
+    },
+    {
+      "label": "Home.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L1",
+      "id": "src_pages_home_jsx",
+      "community": 0,
+      "norm_label": "home.jsx"
+    },
+    {
+      "label": "Home()",
+      "file_type": "code",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L3",
+      "id": "pages_home_home",
+      "community": 0,
+      "norm_label": "home()"
+    },
+    {
+      "label": "Sources.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L1",
+      "id": "src_pages_sources_jsx",
+      "community": 4,
+      "norm_label": "sources.jsx"
+    },
+    {
+      "label": "Sources()",
+      "file_type": "code",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L5",
+      "id": "pages_sources_sources",
+      "community": 4,
+      "norm_label": "sources()"
+    },
+    {
+      "label": "Preferences.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L1",
+      "id": "src_pages_preferences_jsx",
+      "community": 3,
+      "norm_label": "preferences.jsx"
+    },
+    {
+      "label": "Preferences()",
+      "file_type": "code",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L6",
+      "id": "pages_preferences_preferences",
+      "community": 3,
+      "norm_label": "preferences()"
+    },
+    {
+      "label": "KestraControl.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L1",
+      "id": "src_pages_kestracontrol_jsx",
+      "community": 0,
+      "norm_label": "kestracontrol.jsx"
+    },
+    {
+      "label": "KestraControl()",
+      "file_type": "code",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L3",
+      "id": "pages_kestracontrol_kestracontrol",
+      "community": 0,
+      "norm_label": "kestracontrol()"
+    },
+    {
+      "label": "kestraStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L1",
+      "id": "src_stores_kestrastore_js",
+      "community": 0,
+      "norm_label": "kestrastore.js"
+    },
+    {
+      "label": "useKestraStore",
+      "file_type": "code",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L4",
+      "id": "stores_kestrastore_usekestrastore",
+      "community": 0,
+      "norm_label": "usekestrastore"
+    },
+    {
+      "label": "notificationStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L1",
+      "id": "src_stores_notificationstore_js",
+      "community": 0,
+      "norm_label": "notificationstore.js"
+    },
+    {
+      "label": "useNotificationStore",
+      "file_type": "code",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L4",
+      "id": "stores_notificationstore_usenotificationstore",
+      "community": 0,
+      "norm_label": "usenotificationstore"
+    },
+    {
+      "label": "preferenceStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L1",
+      "id": "src_stores_preferencestore_js",
+      "community": 3,
+      "norm_label": "preferencestore.js"
+    },
+    {
+      "label": "usePreferenceStore",
+      "file_type": "code",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L4",
+      "id": "stores_preferencestore_usepreferencestore",
+      "community": 3,
+      "norm_label": "usepreferencestore"
+    },
+    {
+      "label": "sourceStore.js",
+      "file_type": "code",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L1",
+      "id": "src_stores_sourcestore_js",
+      "community": 4,
+      "norm_label": "sourcestore.js"
+    },
+    {
+      "label": "useSourceStore",
+      "file_type": "code",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L4",
+      "id": "stores_sourcestore_usesourcestore",
+      "community": 4,
+      "norm_label": "usesourcestore"
+    }
+  ],
+  "links": [
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_components_navbar_navbar_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_pages_home_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_pages_sources_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_pages_preferences_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_pages_kestracontrol_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_components_notificationfeed_notificationfeed_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_stores_notificationstore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "stores_notificationstore_usenotificationstore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_stores_kestrastore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "stores_kestrastore_usekestrastore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "src_app_jsx",
+      "target": "src_app_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/router.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_router_jsx",
+      "target": "src_app_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.jsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "src_app_app",
+      "target": "stores_notificationstore_usenotificationstore"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.jsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "src_app_app",
+      "target": "stores_kestrastore_usekestrastore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/router.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_router_jsx",
+      "target": "src_router_router",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_main_jsx",
+      "target": "src_router_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_hooks_usenotifications_js",
+      "target": "hooks_usenotifications_loadfromstorage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "src_hooks_usenotifications_js",
+      "target": "hooks_usenotifications_savetostorage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useNotifications.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "src_hooks_usenotifications_js",
+      "target": "hooks_usenotifications_usenotifications",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_utils_kestraapi_js",
+      "target": "utils_kestraapi_buildquerystring",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_utils_kestraapi_js",
+      "target": "utils_kestraapi_request",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/kestraApi.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "src_utils_kestraapi_js",
+      "target": "utils_kestraapi_kestraapi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "src_utils_kestraapi_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_kestrastore_js",
+      "target": "src_utils_kestraapi_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_notificationstore_js",
+      "target": "src_utils_kestraapi_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_preferencestore_js",
+      "target": "src_utils_kestraapi_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_sourcestore_js",
+      "target": "src_utils_kestraapi_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "utils_kestraapi_kestraapi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_kestrastore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_notificationstore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_preferencestore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_stores_sourcestore_js",
+      "target": "utils_kestraapi_kestraapi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_coralschema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_field_labels",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_validatesourcespec",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_crontohuman",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/sourceSchema.js",
+      "source_location": "L115",
+      "weight": 1.0,
+      "source": "src_utils_sourceschema_js",
+      "target": "utils_sourceschema_generateflowyaml",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formattimestamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatduration",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatbytes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_timeago",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_countdown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_truncate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_status_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_status_icons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_statuscolor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_statusicon",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L122",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatrelevance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L129",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_log_level_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/utils/formatters.js",
+      "source_location": "L138",
+      "weight": 1.0,
+      "source": "src_utils_formatters_js",
+      "target": "utils_formatters_formatloglevel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "src_stores_notificationstore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "stores_notificationstore_usenotificationstore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "src_components_kestralink_kestralink_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_navbar_navbar_jsx",
+      "target": "navbar_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Navbar/Navbar.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "navbar_navbar_navbar",
+      "target": "stores_notificationstore_usenotificationstore"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "src_stores_kestrastore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "stores_kestrastore_usekestrastore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "src_stores_notificationstore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "stores_notificationstore_usenotificationstore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "dashboard_dashboard_statcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "dashboard_dashboard_notificationmini",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "src_components_dashboard_dashboard_jsx",
+      "target": "dashboard_dashboard_dashboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_pages_home_jsx",
+      "target": "src_components_dashboard_dashboard_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "dashboard_dashboard_dashboard",
+      "target": "stores_kestrastore_usekestrastore"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/Dashboard/Dashboard.jsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "dashboard_dashboard_dashboard",
+      "target": "stores_notificationstore_usenotificationstore"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "src_components_notificationfeed_notificationcard_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "notificationfeed_notificationfeed_tabs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationFeed.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_notificationfeed_notificationfeed_jsx",
+      "target": "notificationfeed_notificationfeed_notificationfeed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_type_colors",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_relevance_icons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_timeago",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "src_components_notificationfeed_notificationcard_jsx",
+      "target": "notificationfeed_notificationcard_notificationcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NotificationFeed/NotificationCard.jsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "notificationfeed_notificationcard_notificationcard",
+      "target": "notificationfeed_notificationcard_timeago",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "src_stores_sourcestore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "stores_sourcestore_usesourcestore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "src_components_sourcegrid_sourcecard_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "sourcegrid_sourcegrid_visual_sources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "src_components_sourcegrid_sourcegrid_jsx",
+      "target": "sourcegrid_sourcegrid_sourcegrid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_pages_sources_jsx",
+      "target": "src_components_sourcegrid_sourcegrid_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/SourceGrid/SourceGrid.jsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "sourcegrid_sourcegrid_sourcegrid",
+      "target": "stores_sourcestore_usesourcestore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_sourcegrid_sourcecard_jsx",
+      "target": "sourcegrid_sourcecard_status_dot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/SourceGrid/SourceCard.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_sourcegrid_sourcecard_jsx",
+      "target": "sourcegrid_sourcecard_sourcecard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "src_components_customsourcebuilder_sourcepreview_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_extraction_fields",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_crontohuman",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_validatesourcespec",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "target": "customsourcebuilder_customsourcebuilder_customsourcebuilder",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_pages_sources_jsx",
+      "target": "src_components_customsourcebuilder_customsourcebuilder_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/CustomSourceBuilder.jsx",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "customsourcebuilder_customsourcebuilder_customsourcebuilder",
+      "target": "customsourcebuilder_customsourcebuilder_crontohuman",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/CustomSourceBuilder/SourcePreview.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_components_customsourcebuilder_sourcepreview_jsx",
+      "target": "customsourcebuilder_sourcepreview_sourcepreview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_modelselector_modelselector_jsx",
+      "target": "modelselector_modelselector_models",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ModelSelector/ModelSelector.jsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "src_components_modelselector_modelselector_jsx",
+      "target": "modelselector_modelselector_modelselector",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_pages_preferences_jsx",
+      "target": "src_components_modelselector_modelselector_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "src_stores_preferencestore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "stores_preferencestore_usepreferencestore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "preferencepanel_preferencepanel_skill_levels",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "preferencepanel_preferencepanel_digest_intervals",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_components_preferencepanel_preferencepanel_jsx",
+      "target": "preferencepanel_preferencepanel_preferencepanel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_pages_preferences_jsx",
+      "target": "src_components_preferencepanel_preferencepanel_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/PreferencePanel/PreferencePanel.jsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "preferencepanel_preferencepanel_preferencepanel",
+      "target": "stores_preferencestore_usepreferencestore"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "src_stores_kestrastore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "stores_kestrastore_usekestrastore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_kestralink_kestralink_jsx",
+      "target": "kestralink_kestralink_kestralink",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "src_pages_kestracontrol_jsx",
+      "target": "src_components_kestralink_kestralink_jsx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/KestraLink/KestraLink.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "kestralink_kestralink_kestralink",
+      "target": "stores_kestrastore_usekestrastore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/KestraEmbed/KestraEmbed.jsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_kestraembed_kestraembed_jsx",
+      "target": "kestraembed_kestraembed_kestraembed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Home.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_pages_home_jsx",
+      "target": "pages_home_home",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Sources.jsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_pages_sources_jsx",
+      "target": "pages_sources_sources",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_pages_preferences_jsx",
+      "target": "src_stores_preferencestore_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_pages_preferences_jsx",
+      "target": "stores_preferencestore_usepreferencestore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_pages_preferences_jsx",
+      "target": "pages_preferences_preferences",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/pages/Preferences.jsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "pages_preferences_preferences",
+      "target": "stores_preferencestore_usepreferencestore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/KestraControl.jsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_pages_kestracontrol_jsx",
+      "target": "pages_kestracontrol_kestracontrol",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/kestraStore.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_stores_kestrastore_js",
+      "target": "stores_kestrastore_usekestrastore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/notificationStore.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_stores_notificationstore_js",
+      "target": "stores_notificationstore_usenotificationstore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/preferenceStore.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_stores_preferencestore_js",
+      "target": "stores_preferencestore_usepreferencestore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/stores/sourceStore.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_stores_sourcestore_js",
+      "target": "stores_sourcestore_usesourcestore",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": []
+}

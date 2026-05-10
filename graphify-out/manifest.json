@@ -1,0 +1,182 @@
+{
+  "/Volumes/algsoch/devalert/frontend/vite.config.js": {
+    "mtime": 1778392137.64,
+    "hash": "965d4976dbb3d5f99552c806d29752d9"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/App.jsx": {
+    "mtime": 1778427719.68,
+    "hash": "e7ce48d03f5301014b808cf31c8ddd1d"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/router.jsx": {
+    "mtime": 1778395573.83,
+    "hash": "74c442d37e492ba9d291f50e1094e312"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/main.jsx": {
+    "mtime": 1778395577.24,
+    "hash": "e30c08708840323838c6f26e998996eb"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/hooks/useNotifications.js": {
+    "mtime": 1778392338.76,
+    "hash": "b058b746d92024de1db22366c77caa52"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/utils/kestraApi.js": {
+    "mtime": 1778427586.74,
+    "hash": "0c077d6654fbc0d94be53d4816928ff8"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/utils/sourceSchema.js": {
+    "mtime": 1778392258.41,
+    "hash": "89f570c023ad2faa21d449abc1374fa9"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/utils/formatters.js": {
+    "mtime": 1778392282.04,
+    "hash": "31dd824cb20b98d8f2d4032c15d90896"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/Navbar/Navbar.jsx": {
+    "mtime": 1778428136.18,
+    "hash": "20698a7fd6ec9ee7b5502df8822e9412"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/Dashboard/Dashboard.jsx": {
+    "mtime": 1778427708.11,
+    "hash": "b3fc432214f986665fe3f9ecabacf4db"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/NotificationFeed/NotificationFeed.jsx": {
+    "mtime": 1778425790.26,
+    "hash": "3269cc44b7bc89bada4144afebf99b59"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/NotificationFeed/NotificationCard.jsx": {
+    "mtime": 1778392445.37,
+    "hash": "b37c8d8c30602e10d62c57eafdbb8123"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/SourceGrid/SourceGrid.jsx": {
+    "mtime": 1778427829.92,
+    "hash": "04e7eca785296e6a339244651c6e5979"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/SourceGrid/SourceCard.jsx": {
+    "mtime": 1778427814.55,
+    "hash": "ba8855163168cbf5189b2d8e930f68b0"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/CustomSourceBuilder/CustomSourceBuilder.jsx": {
+    "mtime": 1778427858.24,
+    "hash": "5a525a73e98f86b9d8058c27d3982f68"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/CustomSourceBuilder/SourcePreview.jsx": {
+    "mtime": 1778392525.19,
+    "hash": "45ee1f23d04a62600d92e9394f892340"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/ModelSelector/ModelSelector.jsx": {
+    "mtime": 1778392566.24,
+    "hash": "6e8d5da0c15331218e152b5b215e9661"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/PreferencePanel/PreferencePanel.jsx": {
+    "mtime": 1778427771.63,
+    "hash": "ab564bdc7873ccc5978c9c866c7114eb"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/KestraLink/KestraLink.jsx": {
+    "mtime": 1778427660.26,
+    "hash": "a34a3daa91b8a5c42efe2c04bd724268"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/components/KestraEmbed/KestraEmbed.jsx": {
+    "mtime": 1778427664.3,
+    "hash": "ba67eae67cda2ceccf8ccbec234a530d"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/pages/Home.jsx": {
+    "mtime": 1778425729.74,
+    "hash": "63687c6a249d2a63ac9d35438cd93793"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/pages/Sources.jsx": {
+    "mtime": 1778395554.19,
+    "hash": "2303076a17cf13bd67f45f83de88e272"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/pages/Preferences.jsx": {
+    "mtime": 1778427781.58,
+    "hash": "f3aec3ac03f3b8246b1fd8b2cb9339cf"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/pages/KestraControl.jsx": {
+    "mtime": 1778427729.26,
+    "hash": "627eaa109151c7fbb466eeb5840d5961"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/stores/kestraStore.js": {
+    "mtime": 1778427621.3,
+    "hash": "8c686321127bcda620e2ef55f78f9836"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/stores/notificationStore.js": {
+    "mtime": 1778427623.32,
+    "hash": "67ae8ef8f56864b371e8911028fd629f"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/stores/preferenceStore.js": {
+    "mtime": 1778427625.34,
+    "hash": "c2aa6cdf1b6147cfd98d8dcbf13f12e9"
+  },
+  "/Volumes/algsoch/devalert/frontend/src/stores/sourceStore.js": {
+    "mtime": 1778427637.63,
+    "hash": "e7ccb9befd237d77c4eb71e4e8513fbe"
+  },
+  "/Volumes/algsoch/devalert/docker-compose.yml": {
+    "mtime": 1778427010.63,
+    "hash": "d1d7e74cd79fadf180cc050ccae45d5f"
+  },
+  "/Volumes/algsoch/devalert/kestra-config.yml": {
+    "mtime": 1778427297.92,
+    "hash": "bac267b92b2619a3e4d00ecd0e5fee60"
+  },
+  "/Volumes/algsoch/devalert/frontend/index.html": {
+    "mtime": 1778411678.3,
+    "hash": "160f1f254e3511d6b4eaf89cc7092cfd"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/00_master_orchestrator.yml": {
+    "mtime": 1778391969.35,
+    "hash": "1839d671abdff09153b904452e8f5d12"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/01_source_gsoc.yml": {
+    "mtime": 1778391976.33,
+    "hash": "33a36c1e0b7e4b4d5991ce5b476aa99c"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/02_source_wemakedevs.yml": {
+    "mtime": 1778392022.98,
+    "hash": "8252501bf63fac29c54fc85b50868d25"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/03_source_github_issues.yml": {
+    "mtime": 1778392027.55,
+    "hash": "6d03e722c39595c75063e49d0b71ad83"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/04_source_hackathons.yml": {
+    "mtime": 1778392031.59,
+    "hash": "84aa549175fb6909170cbfb3b4b06687"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/05_source_coral_bounties.yml": {
+    "mtime": 1778392036.07,
+    "hash": "ae6975f8601926af15619f59e80ca9fa"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/06_source_hn_jobs.yml": {
+    "mtime": 1778392040.85,
+    "hash": "23a811d775f3eb2e845f85d712cc6f9c"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/07_custom_source_runner.yml": {
+    "mtime": 1778392045.9,
+    "hash": "4f975af2b6c6c94acf6430b9dd15ba4a"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/08_llm_filter.yml": {
+    "mtime": 1778392055.8,
+    "hash": "55fe0871cdca2092d299b60d3d82c351"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/09_notify_telegram.yml": {
+    "mtime": 1778392061.69,
+    "hash": "5bab27050f084a8fda17b67cc7777c7b"
+  },
+  "/Volumes/algsoch/devalert/kestra/flows/10_notify_gmail.yml": {
+    "mtime": 1778392065.87,
+    "hash": "5d6d3599904af72f64b6fc392bade22f"
+  },
+  "/Volumes/algsoch/devalert/telegram/templates/digest.html": {
+    "mtime": 1778392091.17,
+    "hash": "9dd69f86c30a9bcc84d922675df3a48d"
+  },
+  "/Volumes/algsoch/devalert/telegram/templates/alert.html": {
+    "mtime": 1778392093.82,
+    "hash": "acba44808b9907c14f9f32cf8afb2c15"
+  },
+  "/Volumes/algsoch/devalert/telegram/templates/weekly_report.html": {
+    "mtime": 1778392097.22,
+    "hash": "6a42f2116418d38387dacc491b9df589"
+  }
+}

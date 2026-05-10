@@ -1,0 +1,85 @@
+id: telegram_command_router
+namespace: devalert.system
+description: Telegram command router for executing DevAlert flows from chat
+labels:
+  project: devalert
+  type: system
+  source: telegram
+  priority: high
+triggers:
+  - id: telegram_webhook
+    type: io.kestra.plugin.core.trigger.Webhook
+    key: "{{ secret('TELEGRAM_COMMAND_WEBHOOK_KEY') }}"
+    conditions:
+      - type: io.kestra.plugin.core.condition.Expression
+        expression: "{{ trigger.body.message.text != null or trigger.body.text != null }}"
+tasks:
+  - id: dispatch
+    type: io.kestra.plugin.core.flow.Switch
+    value: "{{ trigger.body.message.text | default(trigger.body.text | default('')) | lower }}"
+    cases:
+      /run master:
+        - id: run_master
+          type: io.kestra.plugin.core.flow.Subflow
+          namespace: devalert
+          flowId: master_orchestrator
+          wait: true
+          transmitFailed: false
+        - id: ack_master
+          type: io.kestra.plugin.core.http.Request
+          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
+          method: POST
+          contentType: application/json
+          body: |
+            {
+              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
+              "text": "DevAlert master_orchestrator started."
+            }
+      /run sources:
+        - id: run_sources
+          type: io.kestra.plugin.core.flow.Subflow
+          namespace: devalert.sources
+          flowId: source_coordinator
+          wait: true
+          transmitFailed: false
+        - id: ack_sources
+          type: io.kestra.plugin.core.http.Request
+          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
+          method: POST
+          contentType: application/json
+          body: |
+            {
+              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
+              "text": "DevAlert source_coordinator started."
+            }
+      /run gsoc:
+        - id: run_gsoc
+          type: io.kestra.plugin.core.flow.Subflow
+          namespace: devalert.sources
+          flowId: source_gsoc
+          wait: true
+          transmitFailed: false
+        - id: ack_gsoc
+          type: io.kestra.plugin.core.http.Request
+          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
+          method: POST
+          contentType: application/json
+          body: |
+            {
+              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
+              "text": "DevAlert GSoC source started."
+            }
+      /status:
+        - id: status_log
+          type: io.kestra.plugin.core.log.Log
+          message: "Telegram status command received"
+        - id: ack_status
+          type: io.kestra.plugin.core.http.Request
+          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
+          method: POST
+          contentType: application/json
+          body: |
+            {
+              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
+              "text": "DevAlert is connected and ready. Open the frontend dashboard for live execution data."
+            }

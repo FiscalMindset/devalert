@@ -1,0 +1,24 @@
+id: custom_source_runner
+namespace: devalert.custom
+description: "Dynamically created user custom source flows"
+inputs:
+  - id: source_spec
+    type: JSON
+    description: "Custom source spec submitted by user"
+triggers:
+  - id: custom_source_webhook
+    type: io.kestra.plugin.core.trigger.Webhook
+    key: "devalert_custom"
+    conditions:
+      - type: io.kestra.plugin.core.condition.Expression
+        expression: "{{ trigger.body.action == 'preview' or trigger.body.action == 'run' }}"
+tasks:
+  - id: log_spec
+    type: io.kestra.plugin.core.log.Log
+    message: "Running custom source: {{ inputs.source_spec }}"
+  - id: wait_for_user_confirm
+    type: io.kestra.plugin.core.flow.Pause
+    delay: PT24H
+  - id: save_custom_source
+    type: io.kestra.plugin.core.log.Log
+    message: "Saving custom source"
