@@ -306,6 +306,7 @@ tasks:
       import html as html_mod
       import json
       import os
+      import time
       import urllib.error
       import urllib.request
       from urllib.parse import urlsplit
@@ -345,7 +346,7 @@ tasks:
               by_source[src].append(item)
 
             FOOTER_RESERVE = 120  # bytes reserved for footer lines
-            MAX_BYTES = 3000      # conservative margin below Telegram's 4096 UTF-8 byte limit
+            MAX_BYTES = 2200      # keep well below Telegram/network edge limits
 
             def fits(lines, candidate, reserve=0):
               """Return True if adding candidate keeps total under MAX_BYTES."""
@@ -393,21 +394,87 @@ tasks:
               with urllib.request.urlopen(request, timeout=30) as response:
                 return response.getcode(), response.read().decode("utf-8", errors="replace")
 
-            lines = [
+            def send_with_retries(payload, attempts=3):
+              last_error = None
+              for attempt in range(1, attempts + 1):
+                try:
+                  return send_telegram(payload)
+                except urllib.error.HTTPError:
+                  raise
+                except Exception as exc:
+                  last_error = exc
+                  if attempt < attempts:
+                    wait_seconds = attempt * 2
+                    print(f"Telegram transient send failure attempt {attempt}/{attempts}: {exc}; retrying in {wait_seconds}s")
+                    time.sleep(wait_seconds)
+              raise last_error
+
+            def send_message(text, chunk_index, chunk_count):
+              suffix = f"\n\nPart {chunk_index}/{chunk_count}" if chunk_count > 1 else ""
+              html_text = text + suffix
+              payload = {
+                "chat_id": str(chat_id),
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+                "text": html_text,
+              }
+              try:
+                try:
+                  return send_with_retries(payload)
+                except urllib.error.HTTPError as exc:
+                  resp_body = exc.read().decode("utf-8", errors="replace")
+                  if exc.code != 400 or "can't parse entities" not in resp_body:
+                    raise
+                  print(f"Telegram HTML parse failed, retrying as plain text: {resp_body[:200]}")
+                except Exception as exc:
+                  print(f"Telegram HTML send failed, retrying as plain text: {exc}")
+
+                plain_payload = dict(payload)
+                plain_payload.pop("parse_mode", None)
+                plain_payload["text"] = html_to_plain(html_text)
+                return send_with_retries(plain_payload)
+              except Exception:
+                raise
+
+            chunks = []
+            current_lines = [
               "<b>DevAlert Premium Digest</b>",
               f"<b>Total Opportunities:</b> {len(items)}",
               f"<b>Active Sources:</b> {len(by_source)}",
               "",
             ]
 
+            def flush_chunk():
+              global current_lines
+              if current_lines:
+                chunks.append("\n".join(current_lines).strip())
+              current_lines = []
+
+            def append_line(line):
+              global current_lines
+              if not current_lines:
+                current_lines = [
+                  "<b>DevAlert Premium Digest</b>",
+                  f"<b>Total Opportunities:</b> {len(items)}",
+                  f"<b>Active Sources:</b> {len(by_source)}",
+                  "",
+                ]
+              if fits(current_lines, line, FOOTER_RESERVE):
+                current_lines.append(line)
+              else:
+                flush_chunk()
+                current_lines = [
+                  "<b>DevAlert Premium Digest</b>",
+                  f"<b>Total Opportunities:</b> {len(items)}",
+                  f"<b>Active Sources:</b> {len(by_source)}",
+                  "",
+                  line,
+                ]
+
             shown = 0
-            truncated = False
             for source_name, source_items in by_source.items():
               src_header = f"<b>{safe_text(source_name)}</b> ({len(source_items)})"
-              if not fits(lines, src_header, FOOTER_RESERVE):
-                truncated = True
-                break
-              lines.append(src_header)
+              append_line(src_header)
               for item in source_items:
                 if shown >= 30:
                   break
@@ -417,55 +484,37 @@ tasks:
                   item_line = f"- <a href=\"{link}\">{title}</a>"
                 else:
                   item_line = f"- {title}"
-                if not fits(lines, item_line, FOOTER_RESERVE):
-                  truncated = True
-                  break
-                lines.append(item_line)
+                append_line(item_line)
                 shown += 1
-              lines.append("")
-              if truncated or shown >= 30:
+              append_line("")
+              if shown >= 30:
                 break
 
             remaining = len(items) - shown
             if remaining > 0:
-              lines.append(f"+ {remaining} more in dashboard")
-            lines.append("")
-            lines.append("Dashboard: http://localhost:5173")
-
-            text = "\n".join(lines)
-            print(f"Message: {len(text)} chars / {len(text.encode('utf-8'))} bytes / {shown} items shown")
-
-            payload = {
-              "chat_id": str(chat_id),
-              "parse_mode": "HTML",
-              "disable_web_page_preview": True,
-              "text": text,
-            }
+              append_line(f"+ {remaining} more in dashboard")
+            append_line("")
+            append_line("Dashboard: http://localhost:5173")
+            flush_chunk()
 
             try:
-              try:
-                status, resp_body = send_telegram(payload)
-              except urllib.error.HTTPError as exc:
-                resp_body = exc.read().decode("utf-8", errors="replace")
-                if exc.code != 400 or "can't parse entities" not in resp_body:
-                  raise
-                print(f"Telegram HTML parse failed, retrying as plain text: {resp_body[:200]}")
-                plain_payload = dict(payload)
-                plain_payload.pop("parse_mode", None)
-                plain_payload["text"] = html_to_plain(text)
-                status, resp_body = send_telegram(plain_payload)
-              except Exception as exc:
-                print(f"Telegram HTML send failed, retrying as plain text: {exc}")
-                plain_payload = dict(payload)
-                plain_payload.pop("parse_mode", None)
-                plain_payload["text"] = html_to_plain(text)
-                status, resp_body = send_telegram(plain_payload)
+              all_sent = True
+              last_error = ""
+              for index, chunk in enumerate(chunks, start=1):
+                print(f"Message part {index}/{len(chunks)}: {len(chunk)} chars / {len(chunk.encode('utf-8'))} bytes")
+                status, resp_body = send_message(chunk, index, len(chunks))
+                print(f"Telegram HTTP {status}: {resp_body[:200]}")
+                if status != 200:
+                  all_sent = False
+                  last_error = f"HTTP {status}: {resp_body[:120]}"
+                  break
+                if index < len(chunks):
+                  time.sleep(1)
 
-              print(f"Telegram HTTP {status}: {resp_body[:200]}")
-              if status == 200:
-                Kestra.outputs({"status": "sent", "items": shown})
+              if all_sent:
+                Kestra.outputs({"status": "sent", "items": shown, "messages": len(chunks)})
               else:
-                Kestra.outputs({"status": "error", "error": f"HTTP {status}: {resp_body[:120]}"})
+                Kestra.outputs({"status": "error", "error": last_error})
             except Exception as exc:
               print(f"Telegram error: {exc}")
               Kestra.outputs({"status": "error", "error": str(exc)[:120]})
