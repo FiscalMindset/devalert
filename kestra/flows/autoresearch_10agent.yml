@@ -234,35 +234,56 @@ tasks:
     taskRunner:
       type: io.kestra.plugin.core.runner.Process
     script: |
-      import os, urllib.request, json
+      import html as html_mod
+      import os, urllib.error, urllib.request, json
       from kestra import Kestra
       data = {{ outputs.agent_10_synthesize.vars }}
       bot = os.environ.get("telegram_bot_token", "")
       cid = os.environ.get("telegram_chat_id", "")
       
       ideas = data.get("ideas", [])
-      msg = "<b>🔬 10 AGENTIC AI RESEARCH EXECUTION</b>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<b>EXECUTION TOPOLOGY (10 Agents):</b>\n\nAgent 1: YC Scout (YCombinator API)\nAgent 2: HN Analyst (Hacker News API)\nAgent 3: GitHub Scout (GitHub API)\nAgent 4: PH Analyst (Product Hunt)\nAgent 5: Reddit Miner (Reddit API)\nAgent 6: SO Analyst (StackOverflow API)\nAgent 7: Coral Hunter (Coral API)\nAgent 8: Competitor Intel (Market)\nAgent 9: Market Sizing (Industry)\nAgent 10: Final Synthesis\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<b>TOP 10 STARTUP IDEAS:</b>\n\n"
+
+      def esc(text, limit=None):
+        value = str(text or "")
+        if limit:
+          value = value[:limit]
+        return html_mod.escape(value, quote=False)
+
+      def html_to_plain(text):
+        return html_mod.unescape(text.replace("<b>", "").replace("</b>", ""))
+
+      msg = "<b>10 AGENTIC AI RESEARCH EXECUTION</b>\n\n<b>EXECUTION TOPOLOGY (10 Agents):</b>\n\nAgent 1: YC Scout (YCombinator API)\nAgent 2: HN Analyst (Hacker News API)\nAgent 3: GitHub Scout (GitHub API)\nAgent 4: PH Analyst (Product Hunt)\nAgent 5: Reddit Miner (Reddit API)\nAgent 6: SO Analyst (StackOverflow API)\nAgent 7: Coral Hunter (Coral API)\nAgent 8: Competitor Intel (Market)\nAgent 9: Market Sizing (Industry)\nAgent 10: Final Synthesis\n\n<b>TOP 10 STARTUP IDEAS:</b>\n\n"
       
       for i, idea in enumerate(ideas, 1):
-        msg += f"{i}. <b>{idea['title']}</b>\n"
-        msg += f"   Problem: {idea['problem'][:55]}...\n"
-        msg += f"   Solution: {idea['solution'][:55]}...\n"
-        msg += f"   TAM: {idea['tam']} | Invest: {idea['invest']} | {idea['timeline']}\n"
-        msg += f"   Sources: {idea['sources']}\n\n"
+        msg += f"{i}. <b>{esc(idea.get('title', 'N/A'))}</b>\n"
+        msg += f"   Problem: {esc(idea.get('problem', ''), 55)}...\n"
+        msg += f"   Solution: {esc(idea.get('solution', ''), 55)}...\n"
+        msg += f"   TAM: {esc(idea.get('tam', 'N/A'))} | Invest: {esc(idea.get('invest', 'N/A'))} | {esc(idea.get('timeline', 'N/A'))}\n"
+        msg += f"   Sources: {esc(idea.get('sources', 'N/A'))}\n\n"
       
       msg += (
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
         "<b>SUMMARY:</b>\n"
-        f"- Total TAM: {data.get('total_tam', '$153B')}\n"
+        f"- Total TAM: {esc(data.get('total_tam', '$153B'))}\n"
         "- All 10 agents have 3x retry logic\n"
-        f"- Sources: {data.get('sources_researched', 'Various')}\n"
+        f"- Sources: {esc(data.get('sources_researched', 'Various'), 350)}\n"
         "- Each idea is from REAL web research\n\n"
         "#10Agents #AutoResearch #PremiumReport"
       )
+
+      if len(msg.encode("utf-8")) > 3000:
+        msg = msg.encode("utf-8")[:2950].decode("utf-8", errors="ignore") + "\n\n...truncated"
       
       if bot and cid:
         try:
-          urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{bot}/sendMessage", data=json.dumps({"chat_id": cid, "text": msg, "parse_mode": "HTML"}).encode(), headers={"Content-Type": "application/json"}), timeout=30)
+          payload = {"chat_id": cid, "text": msg, "parse_mode": "HTML", "disable_web_page_preview": True}
+          request = urllib.request.Request(f"https://api.telegram.org/bot{bot}/sendMessage", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+          try:
+            urllib.request.urlopen(request, timeout=30)
+          except Exception:
+            payload.pop("parse_mode", None)
+            payload["text"] = html_to_plain(msg)
+            request = urllib.request.Request(f"https://api.telegram.org/bot{bot}/sendMessage", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(request, timeout=30)
           Kestra.outputs({"sent": True})
         except Exception as e:
           Kestra.outputs({"sent": False, "error": str(e)[:50]})
