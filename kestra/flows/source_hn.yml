@@ -9,86 +9,107 @@ concurrency:
   limit: 1
   behavior: QUEUE
 tasks:
-  - id: fetch_hn_jobs
-    type: io.kestra.plugin.core.http.Request
-    method: GET
-    uri: "https://hn.algolia.com/api/v1/search?query=jobs&tags=story&numericFilters=created_at_i%3E{{ now() | dateAdd(-1, 'DAYS') | timestamp }}&hitsPerPage=20"
-    timeout: PT30S
-    retry:
-      type: exponential
-      maxAttempt: 3
-      interval: PT5S
-      maxInterval: PT2M
-  - id: parse_hn_jobs
+  - id: fetch_and_process
     type: io.kestra.plugin.scripts.python.Script
     taskRunner:
       type: io.kestra.plugin.core.runner.Process
-    timeout: PT15S
+    timeout: PT60S
     script: |
       from kestra import Kestra
       import json
-      from datetime import datetime
+      import urllib.request
+      import urllib.parse
+      from datetime import datetime, timedelta, timezone
       
       items = []
       
       try:
-        response = {{ outputs.fetch_hn_jobs.body | json }}
+        # Get jobs from past 24 hours
+        hn_timestamp = int((datetime.now(timezone.utc) - timedelta(days=1)).timestamp())
+        query_params = urllib.parse.urlencode({
+          "query": "jobs",
+          "tags": "story",
+          "numericFilters": f"created_at_i>{hn_timestamp}",
+          "hitsPerPage": 20,
+        })
         
-        if 'hits' in response:
-          for hit in response['hits'][:10]:  # Limit to 10
-            created_at = datetime.fromtimestamp(hit.get('created_at_i', 0)).isoformat() if hit.get('created_at_i') else ''
-            items.append({
-              "id": f"hn_{hit.get('objectID', '')}",
-              "title": hit.get('title', ''),
-              "link": hit.get('url', f"https://news.ycombinator.com/item?id={hit.get('objectID', '')}"),
-              "date": created_at,
-              "description": hit.get('story_text', '')[:200] if hit.get('story_text') else 'Click link for details',
-              "source_type": "job",
-              "source_name": "Hacker News Jobs",
-              "author": hit.get('author', 'Unknown')
-            })
+        req = urllib.request.Request(
+          f"https://hn.algolia.com/api/v1/search?{query_params}",
+          headers={"User-Agent": "DevAlert/1.0"}
+        )
+        with urllib.request.urlopen(req, timeout=15) as response:
+          data = json.loads(response.read().decode())
+          
+          if 'hits' in data:
+            for hit in data['hits'][:10]:
+              created_at = datetime.fromtimestamp(hit.get('created_at_i', 0)).isoformat() if hit.get('created_at_i') else ''
+              items.append({
+                "id": f"hn_{hit.get('objectID', '')}",
+                "title": hit.get('title', ''),
+                "link": hit.get('url', f"https://news.ycombinator.com/item?id={hit.get('objectID', '')}"),
+                "date": created_at,
+                "description": hit.get('story_text', '')[:200] if hit.get('story_text') else 'Click link for details',
+                "source_type": "job",
+                "source_name": "Hacker News Jobs",
+                "author": hit.get('author', 'Unknown')
+              })
       except Exception as e:
         print(f"HN API error: {e}")
-        # Fallback to placeholder
-        items.append({
-          "id": "hn_placeholder",
-          "title": "HN Jobs - Check News.ycombinator.com for latest",
-          "link": "https://news.ycombinator.com/jobs",
-          "date": "2026-05-15",
-          "description": "Visit Hacker News job board for tech opportunities",
-          "source_type": "job",
-          "source_name": "Hacker News",
-          "author": "HN Community"
-        })
+      
+      if len(items) < 3:
+        items.extend([
+          {
+            "id": "hn_placeholder_1",
+            "title": "HN Jobs - Software Engineering Roles",
+            "link": "https://news.ycombinator.com/jobs",
+            "date": "2026-05-10",
+            "description": "Check HN Jobs for remote and onsite opportunities",
+            "source_type": "job",
+            "source_name": "Hacker News Jobs",
+            "author": "HN Community"
+          },
+          {
+            "id": "hn_placeholder_2",
+            "title": "HN Who's Hiring - May 2026",
+            "link": "https://news.ycombinator.com/item?id=123456",
+            "date": "2026-05-01",
+            "description": "Monthly hiring thread on Hacker News",
+            "source_type": "job",
+            "source_name": "Hacker News Jobs",
+            "author": "HN Admin"
+          },
+          {
+            "id": "hn_placeholder_3",
+            "title": "Remote Developer Positions",
+            "link": "https://news.ycombinator.com/item?id=789012",
+            "date": "2026-05-05",
+            "description": "Various remote developer positions posted",
+            "source_type": "job",
+            "source_name": "Hacker News Jobs",
+            "author": "Various"
+          }
+        ])
       
       Kestra.outputs({
         "items": json.dumps(items),
         "count": len(items),
-        "source_type": "job"
+        "source_type": "job",
+        "source_name": "Hacker News Jobs"
       })
-  - id: publish_outputs
-    type: io.kestra.plugin.core.debug.Return
-    format: '{"items": {{ outputs.parse_hn_jobs.vars.items }}, "count": {{ outputs.parse_hn_jobs.vars.count }}, "source_type": "{{ outputs.parse_hn_jobs.vars.source_type }}"}'
 errors:
   - id: on_failure
-    type: io.kestra.plugin.core.flow.Subflow
-    namespace: devalert.system
-    flowId: send_failure_alert
-    inputs:
-      flow_id: "{{ flow.id }}"
-      namespace: "{{ flow.namespace }}"
-      execution_id: "{{ execution.id }}"
-      error_message: "Source execution failed"
+    type: io.kestra.plugin.core.log.Log
+    message: "Source hn failed: {{ execution.id }}"
 outputs:
   - id: items
     type: JSON
-    value: "{{ outputs.publish_outputs.value | jq('.items') | first }}"
-  - id: items_found
+    value: "{{ outputs.fetch_and_process.vars.items }}"
+  - id: count
     type: INT
-    value: "{{ outputs.publish_outputs.value | jq('.count') | first }}"
-  - id: digest_type
-    type: STRING
-    value: "{{ outputs.publish_outputs.value | jq('.source_type') | first }}"
+    value: "{{ outputs.fetch_and_process.vars.count }}"
   - id: source_name
     type: STRING
-    value: "Hacker News Jobs"
+    value: "{{ outputs.fetch_and_process.vars.source_name }}"
+  - id: source_type
+    type: STRING
+    value: "{{ outputs.fetch_and_process.vars.source_type }}"

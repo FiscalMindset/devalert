@@ -1,25 +1,46 @@
 id: notify_telegram_alert
 namespace: devalert.notify
-description: "Sends instant Telegram alert for high score items"
-triggers:
-  - id: run_after_high_score
-    type: io.kestra.plugin.core.trigger.Flow
-    preconditions:
-      id: filter_done
-      flows:
-        - namespace: devalert.filter
-          flowId: llm_filter
-          states: [SUCCESS]
+description: Send instant Telegram alert for high-priority items
+inputs:
+  - id: text
+    type: STRING
+    required: false
+    defaults: "DevAlert high-priority alert"
 tasks:
-  - id: check_score
-    type: io.kestra.plugin.core.flow.If
-    condition: "{{ trigger.outputs.highest_score >= 90 }}"
-    then:
-      - id: send_alert
-        type: io.kestra.plugin.core.log.Log
-        message: "Sending instant high score alert to Telegram!"
-    else:
-      - id: queue_for_digest
-        type: io.kestra.plugin.core.kv.Set
-        key: "devalert_pending_digest"
-        value: "{{ trigger.outputs.filtered_items }}"
+  - id: send_alert
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      import json
+      import os
+      import urllib.request
+      from kestra import Kestra
+
+      bot_token = os.environ.get("telegram_bot_token", "")
+      chat_id = os.environ.get("telegram_chat_id", "")
+      text = "{{ inputs.text }}"
+
+      if not bot_token or not chat_id:
+        print("Telegram not configured")
+        Kestra.outputs({"status": "skipped", "reason": "missing_credentials"})
+      else:
+        payload = {
+          "chat_id": str(chat_id),
+          "parse_mode": "HTML",
+          "text": f"<b>DevAlert</b>\\n{text}",
+        }
+        req = urllib.request.Request(
+          f"https://api.telegram.org/bot{bot_token}/sendMessage",
+          data=json.dumps(payload).encode("utf-8"),
+          headers={"Content-Type": "application/json"},
+          method="POST",
+        )
+        try:
+          with urllib.request.urlopen(req, timeout=30) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            print(body[:200])
+          Kestra.outputs({"status": "sent"})
+        except Exception as exc:
+          print(f"Telegram error: {exc}")
+          Kestra.outputs({"status": "error", "error": str(exc)[:200]})

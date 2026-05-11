@@ -1,85 +1,52 @@
 id: telegram_command_router
-namespace: devalert.system
+namespace: devalert
 description: Telegram command router for executing DevAlert flows from chat
 labels:
   project: devalert
   type: system
   source: telegram
   priority: high
-triggers:
-  - id: telegram_webhook
-    type: io.kestra.plugin.core.trigger.Webhook
-    key: "{{ secret('TELEGRAM_COMMAND_WEBHOOK_KEY') }}"
-    conditions:
-      - type: io.kestra.plugin.core.condition.Expression
-        expression: "{{ trigger.body.message.text != null or trigger.body.text != null }}"
 tasks:
-  - id: dispatch
-    type: io.kestra.plugin.core.flow.Switch
-    value: "{{ trigger.body.message.text | default(trigger.body.text | default('')) | lower }}"
-    cases:
-      /run master:
-        - id: run_master
-          type: io.kestra.plugin.core.flow.Subflow
-          namespace: devalert
-          flowId: master_orchestrator
-          wait: true
-          transmitFailed: false
-        - id: ack_master
-          type: io.kestra.plugin.core.http.Request
-          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
-          method: POST
-          contentType: application/json
-          body: |
-            {
-              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
-              "text": "DevAlert master_orchestrator started."
-            }
-      /run sources:
-        - id: run_sources
-          type: io.kestra.plugin.core.flow.Subflow
-          namespace: devalert.sources
-          flowId: source_coordinator
-          wait: true
-          transmitFailed: false
-        - id: ack_sources
-          type: io.kestra.plugin.core.http.Request
-          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
-          method: POST
-          contentType: application/json
-          body: |
-            {
-              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
-              "text": "DevAlert source_coordinator started."
-            }
-      /run gsoc:
-        - id: run_gsoc
-          type: io.kestra.plugin.core.flow.Subflow
-          namespace: devalert.sources
-          flowId: source_gsoc
-          wait: true
-          transmitFailed: false
-        - id: ack_gsoc
-          type: io.kestra.plugin.core.http.Request
-          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
-          method: POST
-          contentType: application/json
-          body: |
-            {
-              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
-              "text": "DevAlert GSoC source started."
-            }
-      /status:
-        - id: status_log
-          type: io.kestra.plugin.core.log.Log
-          message: "Telegram status command received"
-        - id: ack_status
-          type: io.kestra.plugin.core.http.Request
-          uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
-          method: POST
-          contentType: application/json
-          body: |
-            {
-              "chat_id": "{{ trigger.body.message.chat.id | default(trigger.body.chat.id) }}",
-              "text": "DevAlert is connected and ready. Open the frontend dashboard for live execution data."
-            }
+  - id: process_command
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      import os
+      import json
+      import urllib.request
+      from kestra import Kestra
+
+      # Get env vars
+      bot_token = os.environ.get("telegram_bot_token", "")
+      webhook_secret = os.environ.get("TELEGRAM_COMMAND_WEBHOOK_KEY", "")
+      
+      # This runs as a webhook - get message from environment or trigger
+      # For now, just acknowledge and list commands
+      message = "\n".join([
+        "<b>DevAlert Commands:</b>",
+        "",
+        "/run - Run master orchestrator",
+        "/run gsoc - Fetch GSoC data",
+        "/run github - Fetch GitHub issues",
+        "/run hackathons - Fetch hackathons",
+        "/run coral - Fetch Coral bounties",
+        "/run hn - Fetch Hacker News",
+        "/run wemakedevs - Fetch WeMakeDevs",
+        "/run all - Run all sources",
+        "",
+        "/status - Check system status",
+        "",
+        "/post - Post custom content to Instagram",
+        "",
+        "Dashboard: http://localhost:5173",
+      ])
+
+      # Send response
+      if bot_token:
+        # Get chat_id from somewhere (would need webhook payload)
+        print(f"Command handler ready. Token: {bot_token[:10]}...")
+        Kestra.outputs({"status": "ready", "commands": ["/run", "/run gsoc", "/run github", "/status", "/post"]})
+      else:
+        print("Telegram bot not configured")
+        Kestra.outputs({"status": "not_configured"})

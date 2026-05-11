@@ -1,0 +1,229 @@
+id: analyze_repo
+namespace: devalert
+description: Analyze GitHub repo for good-first-issues, activity, and insights
+inputs:
+  - id: repo_url
+    type: STRING
+    required: false
+    defaults: "https://github.com/facebook/react"
+triggers:
+  - id: manual
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "* * * * *"
+    disabled: false
+tasks:
+  - id: fetch_repo_data
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT60S
+    script: |
+      import os
+      import json
+      import urllib.request
+      from kestra import Kestra
+
+      repo_url = "{{ inputs.repo_url }}"
+      github_token = os.environ.get("GITHUB_TOKEN", "")
+
+      # Parse repo from URL (e.g., https://github.com/facebook/react -> facebook/react)
+      if "github.com/" in repo_url:
+        parts = repo_url.split("github.com/")[-1].split("/")
+        owner = parts[0]
+        repo = parts[1].replace(".git", "") if len(parts) > 1 else ""
+      else:
+        # Assume it's already in owner/repo format
+        parts = repo_url.split("/")
+        owner = parts[0]
+        repo = parts[1] if len(parts) > 1 else ""
+
+      if not owner or not repo:
+        Kestra.outputs({"error": "Invalid repo URL"})
+        exit(1)
+
+      headers = {"Authorization": f"token {github_token}", "Accept": "application/vnd.github.v3+json"} if github_token else {"Accept": "application/vnd.github.v3+json"}
+
+      results = {}
+
+      # 1. Get repo info
+      try:
+        req = urllib.request.Request(f"https://api.github.com/repos/{owner}/{repo}", headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+          repo_info = json.loads(resp.read().decode())
+          results["repo"] = {
+            "name": repo_info.get("full_name", ""),
+            "stars": repo_info.get("stargazers_count", 0),
+            "forks": repo_info.get("forks_count", 0),
+            "open_issues": repo_info.get("open_issues_count", 0),
+            "language": repo_info.get("language", "Unknown"),
+            "description": repo_info.get("description", "")[:200],
+            "url": repo_info.get("html_url", "")
+          }
+      except Exception as e:
+        print(f"Repo info error: {e}")
+        results["repo"] = {"error": str(e)}
+
+      # 2. Get good-first-issues
+      try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{owner}/{repo}/issues?labels=good-first-issue&state=open&per_page=10",
+            headers=headers
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+          issues = json.loads(resp.read().decode())
+          results["good_first_issues"] = [
+            {
+              "title": i.get("title", "")[:80],
+              "url": i.get("html_url", ""),
+              "labels": [l.get("name", "") for l in i.get("labels", [])][:3]
+            }
+            for i in issues[:5]
+          ]
+      except Exception as e:
+        print(f"Issues error: {e}")
+        results["good_first_issues"] = []
+
+      # 3. Get recent commits
+      try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{owner}/{repo}/commits?per_page=5",
+            headers=headers
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+          commits = json.loads(resp.read().decode())
+          results["recent_commits"] = [
+            {
+              "message": c.get("commit", {}).get("message", "")[:60].split("\n")[0],
+              "author": c.get("commit", {}).get("author", {}).get("name", ""),
+              "date": c.get("commit", {}).get("author", {}).get("date", "")[:10]
+            }
+            for c in commits[:3]
+          ]
+      except Exception as e:
+        print(f"Commits error: {e}")
+        results["recent_commits"] = []
+
+      # 4. Get recent releases
+      try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=3",
+            headers=headers
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+          releases = json.loads(resp.read().decode())
+          results["releases"] = [
+            {
+              "tag": r.get("tag_name", ""),
+              "name": r.get("name", "")[:60],
+              "date": r.get("published_at", "")[:10]
+            }
+            for r in releases[:3]
+          ]
+      except Exception as e:
+        print(f"Releases error: {e}")
+        results["releases"] = []
+
+      Kestra.outputs(results)
+  
+  - id: generate_digest
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      from kestra import Kestra
+      import json
+
+      data = {{ outputs.fetch_repo_data.vars }}
+      
+      repo = data.get("repo", {})
+      issues = data.get("good_first_issues", [])
+      commits = data.get("recent_commits", [])
+      releases = data.get("releases", [])
+      
+      # Build LinkedIn-ready post
+      lines = [f"🔍 DevAlert Repo Analysis: {repo.get('name', 'Unknown')}"]
+      lines.append("")
+      lines.append(f"⭐ {repo.get('stars', 0)} stars | 🍴 {repo.get('forks', 0)} forks | 💻 {repo.get('language', 'N/A')}")
+      lines.append("")
+      lines.append(f"📝 {repo.get('description', 'No description')}")
+      lines.append("")
+      
+      if issues:
+        lines.append(f"🎯 Good First Issues ({len(issues)} available):")
+        for issue in issues[:3]:
+          lines.append(f"• {issue['title']}")
+          lines.append(f"  🔗 {issue['url']}")
+        lines.append("")
+      
+      if commits:
+        lines.append("📡 Recent commits:")
+        for c in commits[:2]:
+          lines.append(f"• {c['message']} - {c['author']}")
+        lines.append("")
+      
+      if releases:
+        lines.append("🏷️ Recent releases:")
+        for r in releases[:2]:
+          lines.append(f"• {r['tag']}: {r['name'][:40]}")
+        lines.append("")
+      
+      lines.append(f"🔗 {repo.get('url', '')}")
+      lines.append("")
+      lines.append("#DevAlert #OpenSource")
+      
+      digest = "\n".join(lines)
+      
+      # Save for LinkedIn posting
+      with open("/tmp/linkedin_post.txt", "w") as f:
+        f.write(digest)
+      
+      Kestra.outputs({
+        "digest": digest,
+        "issues_count": len(issues),
+        "repo_name": repo.get("name", ""),
+        "stars": repo.get("stars", 0)
+      })
+  
+  - id: send_to_telegram
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      import os
+      import json
+      import urllib.request
+      from kestra import Kestra
+
+      bot_token = os.environ.get("telegram_bot_token", "")
+      chat_id = os.environ.get("telegram_chat_id", "")
+
+      data = {{ outputs.generate_digest.vars }}
+      digest = data.get("digest", "Analysis complete")
+
+      if bot_token and chat_id:
+        payload = {
+            "chat_id": chat_id,
+            "text": digest,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": "false"
+        }
+        try:
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{bot_token}/sendMessage",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              print(f"Telegram sent: {resp.read().decode()}")
+              Kestra.outputs({"telegram": "sent"})
+        except Exception as e:
+          print(f"Telegram error: {e}")
+          Kestra.outputs({"telegram": "error", "error": str(e)})
+      else:
+        print("Telegram not configured")
+        Kestra.outputs({"telegram": "not_configured"})
+  
+  - id: prepare_linkedin
+    type: io.kestra.plugin.core.log.Log
+    message: "LinkedIn post prepared: {{ outputs.generate_digest.vars.digest }}"

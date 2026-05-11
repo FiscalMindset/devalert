@@ -1,0 +1,55 @@
+id: real_auto_research
+namespace: devalert.sources
+description: Run lightweight web research and publish summary
+tasks:
+  - id: run_research
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT180S
+    script: |
+      import json
+      import urllib.parse
+      import urllib.request
+      from kestra import Kestra
+
+      topics = [
+        "ai coding assistants market",
+        "developer tools funding",
+        "multi agent frameworks",
+      ]
+
+      findings = []
+      for topic in topics:
+        url = "https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode({
+          "query": topic,
+          "tags": "story",
+          "hitsPerPage": 3,
+        })
+        try:
+          req = urllib.request.Request(url, headers={"User-Agent": "DevAlert/1.0"})
+          with urllib.request.urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+          hits = payload.get("hits", [])
+          findings.append({
+            "topic": topic,
+            "results": [
+              {
+                "title": h.get("title", ""),
+                "url": h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID','')}",
+              }
+              for h in hits[:3]
+            ],
+          })
+        except Exception as exc:
+          findings.append({"topic": topic, "results": [], "error": str(exc)[:200]})
+
+      Kestra.outputs({
+        "topics": topics,
+        "findings": findings,
+        "topics_count": len(topics),
+      })
+
+  - id: publish_summary
+    type: io.kestra.plugin.core.log.Log
+    message: "real_auto_research completed with {{ outputs.run_research.vars.topics_count }} topics"

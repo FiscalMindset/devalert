@@ -1,11 +1,16 @@
 kestra:
+  repository:
+    type: memory
+  queue:
+    type: memory
   storage:
     type: local
     local:
       basePath: /app/storage
-  queue:
-    type: memory
-  repository:
-    type: memory
   security:
     enabled: false
+  flows:
+    sources:
+      - type: local
+        local:
+          path: /app/flows

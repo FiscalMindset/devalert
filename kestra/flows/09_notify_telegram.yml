@@ -1,35 +1,113 @@
 id: notify_telegram
 namespace: devalert.notify
-description: Send notifications to Telegram
+description: Send premium digest notifications to Telegram
 revision: 1
 inputs:
-  - name: items
+  - id: items
     type: JSON
     required: true
-  - name: digest_type
+  - id: digest_type
     type: STRING
     required: true
 tasks:
-  - id: build_message
-    type: io.kestra.plugin.core.log.Log
-    message: "Built HTML digest message from {{ inputs.items | length }} items"
-  - id: write_kv
-    type: io.kestra.plugin.core.kv.Set
-    key: "devalert:filtered_items"
-    value: "{{ inputs.items }}"
-    ttl: PT12H
   - id: send_digest
-    type: io.kestra.plugin.core.http.Request
-    uri: "https://api.telegram.org/bot{{ secret('TELEGRAM_BOT_TOKEN') }}/sendMessage"
-    method: POST
-    contentType: application/json
-    body: |
-      {
-        "chat_id": "{{ secret('TELEGRAM_CHAT_ID') }}",
-        "parse_mode": "HTML",
-        "text": "<b>DevAlert {{ inputs.digest_type | default('Digest') }}</b><br>Total items: {{ inputs.items | length }}<br>{% for item in inputs.items %}• {{ item.title | default(item.name | default('Untitled')) | replace('"', '&quot;') }}<br>{% endfor %}"
-      }
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      import base64
+      import json
+      import os
+      import urllib.error
+      import urllib.request
+
+      from kestra import Kestra
+
+
+      def maybe_decode(value):
+        if not value:
+          return ""
+        try:
+          decoded = base64.b64decode(value).decode("utf-8")
+          return decoded if decoded else value
+        except Exception:
+          return value
+
+
+      items = {{ inputs.items }}
+      digest_type = "{{ inputs.digest_type | default('Digest') }}"
+
+      bot_token = os.environ.get("telegram_bot_token") or maybe_decode(os.environ.get("SECRET_TELEGRAM_BOT_TOKEN", ""))
+      chat_id = os.environ.get("telegram_chat_id") or maybe_decode(os.environ.get("SECRET_TELEGRAM_CHAT_ID", ""))
+
+      if not bot_token or not chat_id:
+        print("Telegram credentials not configured - skipping")
+        Kestra.outputs({"status": "skipped"})
+      elif not items:
+        print("No items provided for Telegram digest")
+        Kestra.outputs({"status": "no_items"})
+      else:
+        by_source = {}
+        for item in items:
+          source_name = item.get("source_name", "Unknown")
+          by_source.setdefault(source_name, [])
+          by_source[source_name].append(item)
+
+        lines = [
+          f"<b>DevAlert {digest_type} Premium Digest</b>",
+          f"<b>Total Opportunities:</b> {len(items)}",
+          f"<b>Active Sources:</b> {len(by_source)}",
+          "",
+        ]
+
+        shown = 0
+        for source_name, source_items in by_source.items():
+          lines.append(f"<b>{source_name}</b> ({len(source_items)})")
+          for item in source_items:
+            if shown >= 30:
+              break
+            title = (item.get("title") or item.get("name") or "Untitled")[:70]
+            link = item.get("link") or ""
+            if link:
+              lines.append(f"- <a href=\"{link}\">{title}</a>")
+            else:
+              lines.append(f"- {title}")
+            shown += 1
+          lines.append("")
+          if shown >= 30:
+            break
+
+        if len(items) > shown:
+          lines.append(f"+ {len(items) - shown} more in dashboard")
+        lines.append("")
+        lines.append("Dashboard: http://localhost:5173")
+
+        payload = {
+          "chat_id": str(chat_id),
+          "parse_mode": "HTML",
+          "disable_web_page_preview": True,
+          "text": "\n".join(lines),
+        }
+
+        try:
+          request = urllib.request.Request(
+            f"https://api.telegram.org/bot{bot_token}/sendMessage",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+            body = response.read().decode("utf-8", errors="replace")
+            print(f"Telegram response: {body[:200]}")
+          Kestra.outputs({"status": "sent", "items": len(items), "sources": len(by_source)})
+        except urllib.error.HTTPError as exc:
+          error_body = exc.read().decode("utf-8", errors="replace")
+          print(f"Telegram HTTP error: {exc.code} - {error_body[:280]}")
+          Kestra.outputs({"status": "error", "error": f"HTTP {exc.code}: {error_body[:120]}"})
+        except Exception as exc:
+          print(f"Telegram send error: {exc}")
+          Kestra.outputs({"status": "error", "error": str(exc)[:120]})
   - id: log_sent
     type: io.kestra.plugin.core.log.Log
-    message: "Telegram notification sent"
+    message: "Telegram notification flow completed"
 

@@ -1,0 +1,11 @@
+id: simple_test
+namespace: devalert.system
+description: "Simple test flow"
+tasks:
+  - id: hello
+    type: io.kestra.plugin.core.log.Log
+    message: "Hello from DevAlert"
+
+  - id: world
+    type: io.kestra.plugin.core.log.Log
+    message: "World from DevAlert"

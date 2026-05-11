@@ -1,0 +1,52 @@
+id: telegram_commands
+namespace: devalert
+description: Handle Telegram bot commands
+tasks:
+  - id: handle_command
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      import os
+      import json
+      import urllib.request
+      from kestra import Kestra
+
+      bot_token = os.environ.get("telegram_bot_token", "")
+      chat_id = os.environ.get("telegram_chat_id", "")
+
+      help_text = "\n".join([
+        "<b>DevAlert Commands:</b>",
+        "",
+        "<code>/run</code> - Run master orchestrator",
+        "<code>/digest</code> - Get latest digest now",
+        "<code>/status</code> - Check system status",
+        "<code>/help</code> - Show this help",
+        "",
+        "<b>Quick Stats:</b>",
+        "- 7 sources monitored",
+        "- Runs every minute",
+        "- 20+ flows available",
+        "",
+        "Dashboard: http://localhost:5173",
+      ])
+
+      message = help_text
+
+      if bot_token and chat_id:
+        payload = {
+            "chat_id": chat_id,
+            "text": message,
+            "parse_mode": "HTML"
+        }
+        try:
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{bot_token}/sendMessage",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              print(f"Sent: {json.loads(resp.read().decode()).get('ok', False)}")
+        except Exception as e:
+          print(f"Error: {e}")

@@ -1,0 +1,67 @@
+id: generate_startup_ideas
+namespace: devalert.sources
+description: Generate startup ideas from fixed research seeds and optionally notify Telegram
+tasks:
+  - id: generate_ideas
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT120S
+    script: |
+      import json
+      from kestra import Kestra
+
+      ideas = [
+        {"title": "Agent Orchestration Platform", "tam": "$50B", "difficulty": "medium"},
+        {"title": "Autonomous Debugging Assistant", "tam": "$15B", "difficulty": "high"},
+        {"title": "Data Lineage Intelligence", "tam": "$8B", "difficulty": "medium"},
+        {"title": "AI Churn Predictor", "tam": "$10B", "difficulty": "medium"},
+        {"title": "Meeting To Action Pipeline", "tam": "$15B", "difficulty": "low"},
+      ]
+
+      Kestra.outputs({
+        "ideas": ideas,
+        "ideas_count": len(ideas),
+        "summary": "Generated startup ideas from market themes",
+      })
+
+  - id: send_summary_to_telegram
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      import json
+      import os
+      import urllib.request
+      from kestra import Kestra
+
+      bot_token = os.environ.get("telegram_bot_token", "")
+      chat_id = os.environ.get("telegram_chat_id", "")
+      data = {{ outputs.generate_ideas.vars }}
+      ideas = data.get("ideas", [])
+
+      if not bot_token or not chat_id:
+        print("Telegram not configured")
+        Kestra.outputs({"status": "skipped"})
+      else:
+        lines = ["<b>Startup Ideas</b>", ""]
+        for idx, idea in enumerate(ideas, 1):
+          lines.append(f"{idx}. {idea.get('title')} | TAM {idea.get('tam')} | {idea.get('difficulty')}")
+        payload = {
+          "chat_id": str(chat_id),
+          "parse_mode": "HTML",
+          "text": "\\n".join(lines)[:3900],
+        }
+        req = urllib.request.Request(
+          f"https://api.telegram.org/bot{bot_token}/sendMessage",
+          data=json.dumps(payload).encode("utf-8"),
+          headers={"Content-Type": "application/json"},
+          method="POST",
+        )
+        try:
+          with urllib.request.urlopen(req, timeout=30) as resp:
+            print(resp.read().decode("utf-8", errors="replace")[:200])
+          Kestra.outputs({"status": "sent"})
+        except Exception as exc:
+          print(f"Telegram error: {exc}")
+          Kestra.outputs({"status": "error", "error": str(exc)[:200]})

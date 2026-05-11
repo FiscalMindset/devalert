@@ -4,12 +4,14 @@ services:
     container_name: devalert-kestra
     ports:
       - "8080:8080"
+    env_file:
+      - .env
     environment:
       KESTRA_CONFIGURATION: |
         kestra:
-          queue:
-            type: memory
           repository:
+            type: memory
+          queue:
             type: memory
           storage:
             type: local
@@ -17,16 +19,16 @@ services:
               basePath: /app/storage
           security:
             enabled: false
-      ENV_GMAIL_USERNAME: ${gmail}
-      SECRET_GMAIL_PASSWORD: dnVpY2hld3Rsa3dzamZhYQ==
-      ENV_GMAIL_TO: ${gmail}
-      SECRET_TELEGRAM_BOT_TOKEN: ${telegram_bot_token}
-      SECRET_TELEGRAM_CHAT_ID: ${telegram_chat_id}
-      SECRET_TELEGRAM_COMMAND_WEBHOOK_KEY: ${telegram_webhook_key}
+      SECRET_TELEGRAM_BOT_TOKEN: ${telegram_bot_token_b64}
+      SECRET_TELEGRAM_CHAT_ID: ${telegram_chat_id_b64}
+      SECRET_TELEGRAM_COMMAND_WEBHOOK_KEY: ${telegram_webhook_key_b64}
+      SECRET_GMAIL_PASSWORD: ${gmail_password}
+      SECRET_GITHUB_TOKEN: ${GITHUB_TOKEN}
+      SECRET_GROQ_API_KEY: ${GROQ_API_KEY}
+      SECRET_GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GROQ_API_KEY: ${GROQ_API_KEY}
     volumes:
       - kestra-data:/app/storage
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./kestra/flows:/app/flows
     command: server standalone --worker-thread=4
 
 volumes:

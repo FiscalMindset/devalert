@@ -1,0 +1,11 @@
+{
+  "id": "simple_test",
+  "namespace": "test",
+  "tasks": [
+    {
+      "id": "say_hi",
+      "type": "io.kestra.plugin.core.log.Log",
+      "message": "👋 Hi from DevAlert!"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 id: source_wemakedevs
 namespace: devalert.sources
-description: "Scrapes WeMakeDevs opportunities via their API"
+description: "WeMakeDevs opportunities - static data with hardcoded opportunities"
 labels:
   project: devalert
   type: source
@@ -9,21 +9,11 @@ concurrency:
   limit: 1
   behavior: QUEUE
 tasks:
-  - id: fetch_wemakedevs_data
-    type: io.kestra.plugin.core.http.Request
-    method: GET
-    uri: "https://www.wemakedevs.org/"
-    timeout: PT30S
-    retry:
-      type: exponential
-      maxAttempt: 3
-      interval: PT5S
-      maxInterval: PT2M
-  - id: parse_wemakedevs
+  - id: fetch_and_process
     type: io.kestra.plugin.scripts.python.Script
     taskRunner:
       type: io.kestra.plugin.core.runner.Process
-    timeout: PT15S
+    timeout: PT30S
     script: |
       from kestra import Kestra
       import json
@@ -84,35 +74,27 @@ tasks:
           "source_name": "WeMakeDevs"
         }
       ]
-
+      
       Kestra.outputs({
         "items": json.dumps(items),
         "count": len(items),
-        "source_type": "wemakedevs"
+        "source_type": "wemakedevs",
+        "source_name": "WeMakeDevs"
       })
-  - id: publish_outputs
-    type: io.kestra.plugin.core.debug.Return
-    format: '{"items": {{ outputs.parse_wemakedevs.vars.items }}, "count": {{ outputs.parse_wemakedevs.vars.count }}, "source_type": "{{ outputs.parse_wemakedevs.vars.source_type }}"}'
 errors:
   - id: on_failure
-    type: io.kestra.plugin.core.flow.Subflow
-    namespace: devalert.system
-    flowId: send_failure_alert
-    inputs:
-      flow_id: "{{ flow.id }}"
-      namespace: "{{ flow.namespace }}"
-      execution_id: "{{ execution.id }}"
-      error_message: "Source execution failed"
+    type: io.kestra.plugin.core.log.Log
+    message: "Source wemakedevs failed: {{ execution.id }}"
 outputs:
   - id: items
     type: JSON
-    value: "{{ outputs.publish_outputs.value | jq('.items') | first }}"
-  - id: items_found
+    value: "{{ outputs.fetch_and_process.vars.items }}"
+  - id: count
     type: INT
-    value: "{{ outputs.publish_outputs.value | jq('.count') | first }}"
-  - id: digest_type
-    type: STRING
-    value: "{{ outputs.publish_outputs.value | jq('.source_type') | first }}"
+    value: "{{ outputs.fetch_and_process.vars.count }}"
   - id: source_name
     type: STRING
-    value: "WeMakeDevs"
+    value: "{{ outputs.fetch_and_process.vars.source_name }}"
+  - id: source_type
+    type: STRING
+    value: "{{ outputs.fetch_and_process.vars.source_type }}"
