@@ -897,53 +897,180 @@ tasks:
     taskRunner:
       type: io.kestra.plugin.core.runner.Process
     script: |
-      import os, json, urllib.request
+      import html as html_mod
+      import http.client
+      import json
+      import os
+      import ssl
+
       from kestra import Kestra
 
       data = {{ outputs.agent_20_final_synthesis.vars }}
-      bot_token = os.environ.get("telegram_bot_token", "")
-      chat_id = os.environ.get("telegram_chat_id", "")
+      bot_token = os.environ.get("telegram_bot_token", "").strip()
+      chat_id = os.environ.get("telegram_chat_id", "").strip()
       ideas = data.get("findings", [])
 
+      def esc(text, limit=None):
+        s = str(text or "")
+        if limit:
+          s = s[:limit]
+        return html_mod.escape(s)
+
       lines = [
-        "<b>20 AGENTIC AI RESEARCH COMPLETE</b>",
+        "<b>🤖 20 AGENTIC AI RESEARCH COMPLETE</b>",
         "",
-        "<b>TOP STARTUP IDEAS</b>",
+        "<b>🏆 TOP STARTUP IDEAS</b>",
         "",
       ]
 
       for i, idea in enumerate(ideas[:10], 1):
-        lines.append(f"<b>{i}. {idea.get('title', 'N/A')}</b>")
-        lines.append(f"Problem: {idea.get('problem', '')[:90]}...")
-        lines.append(f"Solution: {idea.get('solution', '')[:90]}...")
-        lines.append(f"TAM: {idea.get('tam', 'N/A')} | Investment: {idea.get('investment', 'N/A')} | Timeline: {idea.get('timeline', 'N/A')}")
-        lines.append(f"Sources: {idea.get('sources', 'N/A')}")
+        lines.append(f"<b>{i}. {esc(idea.get('title', 'N/A'))}</b>")
+        lines.append(f"❓ {esc(idea.get('problem', ''), 100)}")
+        lines.append(f"💡 {esc(idea.get('solution', ''), 100)}")
+        lines.append(f"📊 TAM: {esc(idea.get('tam', 'N/A'))} | 💰 {esc(idea.get('investment', 'N/A'))} | ⏱ {esc(idea.get('timeline', 'N/A'))}")
+        lines.append(f"🔍 {esc(idea.get('sources', 'N/A'))}")
         lines.append("")
 
       lines.extend([
-        "<b>SUMMARY</b>",
-        f"Total TAM: {data.get('total_tam', '$123B')}",
-        f"Ideas Generated: {data.get('total_ideas', 10)}",
-        f"Investment Needed: {data.get('total_investment_needed', '$605K')}",
+        "<b>📈 SUMMARY</b>",
+        f"Total TAM: {esc(data.get('total_tam', '$123B'))}",
+        f"Ideas Generated: {esc(data.get('total_ideas', 10))}",
+        f"Investment Needed: {esc(data.get('total_investment_needed', '$605K'))}",
         "#AutoResearch #20Agents #StartupIdeas",
       ])
 
       msg = "\n".join(lines)
 
+      # Telegram hard limit is 4096 chars — truncate gracefully if needed
+      if len(msg) > 4000:
+        msg = msg[:3990] + "\n\n<i>...truncated</i>"
+
       if bot_token and chat_id:
-        req = urllib.request.Request(
-          f"https://api.telegram.org/bot{bot_token}/sendMessage",
-          data=json.dumps({"chat_id": chat_id, "parse_mode": "HTML", "text": msg}).encode(),
-          headers={"Content-Type": "application/json"},
-          method="POST"
-        )
+        payload = {"chat_id": str(chat_id), "parse_mode": "HTML", "disable_web_page_preview": True, "text": msg}
+        body_bytes = json.dumps(payload).encode("utf-8")
         try:
-          with urllib.request.urlopen(req, timeout=30) as resp:
-            print(f"Sent: {resp.read().decode()[:80]}")
+          ctx = ssl.create_default_context()
+          conn = http.client.HTTPSConnection("api.telegram.org", context=ctx, timeout=30)
+          conn.request("POST", f"/bot{bot_token}/sendMessage", body=body_bytes,
+                       headers={"Content-Type": "application/json"})
+          resp = conn.getresponse()
+          resp_body = resp.read().decode("utf-8", errors="replace")
+          print(f"Telegram HTTP {resp.status}: {resp_body[:200]}")
+          if resp.status == 200:
             Kestra.outputs({"status": "sent"})
-        except Exception as e:
-          print(f"Error: {e}")
-          Kestra.outputs({"status": "error", "message": str(e)})
+          else:
+            Kestra.outputs({"status": "error", "message": f"HTTP {resp.status}: {resp_body[:120]}"})
+        except Exception as exc:
+          print(f"Telegram error: {exc}")
+          Kestra.outputs({"status": "error", "message": str(exc)[:120]})
       else:
         print("Telegram not configured")
         Kestra.outputs({"status": "skipped"})
+
+  - id: send_gmail_report
+    type: io.kestra.plugin.scripts.python.Script
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    script: |
+      import base64
+      import html as html_mod
+      import os
+      import smtplib
+      from datetime import datetime
+      from email.mime.multipart import MIMEMultipart
+      from email.mime.text import MIMEText
+
+      from kestra import Kestra
+
+      def maybe_decode(value):
+        if not value:
+          return ""
+        try:
+          decoded = base64.b64decode(value.strip()).decode("utf-8")
+          return decoded.strip() if decoded else value.strip()
+        except Exception:
+          return value.strip()
+
+      def esc(text):
+        return html_mod.escape(str(text or ""))
+
+      try:
+        username = (os.environ.get("gmail") or "").strip()
+        password = (os.environ.get("gmail_password") or maybe_decode(os.environ.get("SECRET_GMAIL_PASSWORD", ""))).strip()
+        recipient = username
+
+        if not username or not password:
+          print("Gmail credentials not configured - skipping")
+          Kestra.outputs({"sent": False, "reason": "missing_credentials"})
+        else:
+          data = {{ outputs.agent_20_final_synthesis.vars }}
+          ideas = data.get("findings", [])
+
+          # Build plain text
+          plain_lines = ["20 Agentic AI Research Report", "", f"Generated: {datetime.utcnow().strftime('%d %b %Y %H:%M UTC')}", ""]
+          for i, idea in enumerate(ideas[:10], 1):
+            plain_lines.append(f"{i}. {idea.get('title','')}")
+            plain_lines.append(f"   TAM: {idea.get('tam','N/A')} | {idea.get('investment','N/A')} | {idea.get('timeline','N/A')}")
+            plain_lines.append(f"   {idea.get('problem','')[:120]}")
+            plain_lines.append("")
+          plain_lines.extend([f"Total TAM: {data.get('total_tam','$123B')}", f"Ideas: {data.get('total_ideas',10)}", f"Investment: {data.get('total_investment_needed','$605K')}"])
+
+          # Build HTML cards
+          cards = []
+          for i, idea in enumerate(ideas[:10], 1):
+            title = esc(idea.get("title", ""))
+            problem = esc(idea.get("problem", ""))
+            solution = esc(idea.get("solution", ""))
+            tam = esc(idea.get("tam", "N/A"))
+            invest = esc(idea.get("investment", "N/A"))
+            timeline = esc(idea.get("timeline", "N/A"))
+            sources = esc(idea.get("sources", ""))
+            cards.append(f"""
+              <tr><td style="padding:0 0 14px 0;">
+                <table width="100%" style="border-collapse:separate;background:#fff;border:1px solid #e2e8f0;border-radius:12px;">
+                  <tr><td style="padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+                    <div style="font-size:11px;color:#6366f1;font-weight:700;text-transform:uppercase;margin-bottom:4px;">#{i} · {tam}</div>
+                    <div style="font-size:17px;font-weight:800;color:#0f172a;margin-bottom:8px;">{title}</div>
+                    <div style="font-size:13px;color:#475569;margin-bottom:6px;"><b>Problem:</b> {problem[:200]}</div>
+                    <div style="font-size:13px;color:#475569;margin-bottom:10px;"><b>Solution:</b> {solution[:200]}</div>
+                    <div style="font-size:12px;color:#64748b;">💰 {invest} &nbsp;·&nbsp; ⏱ {timeline} &nbsp;·&nbsp; 🔍 {sources[:60]}</div>
+                  </td></tr>
+                </table>
+              </td></tr>""")
+
+          html_body = f"""<!doctype html><html><body style="margin:0;padding:20px;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+            <table width="100%" style="max-width:660px;margin:0 auto;border-collapse:collapse;">
+              <tr><td style="padding:28px;background:linear-gradient(135deg,#1e1b4b,#4f46e5);border-radius:16px;color:#fff;">
+                <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;font-weight:700;">DevAlert · AutoResearch</div>
+                <div style="font-size:28px;font-weight:900;margin-top:8px;">🤖 20-Agent AI Research</div>
+                <div style="font-size:14px;margin-top:8px;opacity:.9;">{data.get('total_ideas',10)} startup ideas · {data.get('total_tam','$123B')} total TAM · {datetime.utcnow().strftime('%d %b %Y')}</div>
+              </td></tr>
+              <tr><td style="height:16px;"></td></tr>
+              <tr><td>
+                <table width="100%" style="border-collapse:collapse;">{''.join(cards)}</table>
+              </td></tr>
+              <tr><td style="padding:16px 4px;font-size:12px;color:#64748b;">
+                Total investment needed: <b>{esc(data.get('total_investment_needed','$605K'))}</b> · Generated by 20 autonomous research agents via Kestra.
+              </td></tr>
+            </table>
+          </body></html>"""
+
+          msg = MIMEMultipart("alternative")
+          msg["Subject"] = f"🤖 AutoResearch: {data.get('total_ideas',10)} startup ideas · {data.get('total_tam','$123B')} TAM"
+          msg["From"] = username
+          msg["To"] = recipient
+          msg.attach(MIMEText("\n".join(plain_lines), "plain"))
+          msg.attach(MIMEText(html_body, "html"))
+
+          try:
+            with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+              smtp.login(username, password)
+              smtp.sendmail(username, [recipient], msg.as_string())
+            print(f"Gmail report sent to {recipient}")
+            Kestra.outputs({"sent": True, "ideas": len(ideas), "recipient": recipient})
+          except Exception as exc:
+            print(f"Gmail error: {exc}")
+            Kestra.outputs({"sent": False, "error": str(exc)[:120]})
+      except Exception as exc:
+        print(f"Gmail report error: {exc}")
+        Kestra.outputs({"sent": False, "error": str(exc)[:120]})

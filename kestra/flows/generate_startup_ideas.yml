@@ -50,7 +50,7 @@ tasks:
         payload = {
           "chat_id": str(chat_id),
           "parse_mode": "HTML",
-          "text": "\\n".join(lines)[:3900],
+          "text": "\n".join(lines)[:3900],
         }
         req = urllib.request.Request(
           f"https://api.telegram.org/bot{bot_token}/sendMessage",

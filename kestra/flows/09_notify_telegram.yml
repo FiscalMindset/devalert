@@ -16,10 +16,12 @@ tasks:
       type: io.kestra.plugin.core.runner.Process
     script: |
       import base64
+      import html as html_mod
       import json
       import os
       import urllib.error
       import urllib.request
+      from urllib.parse import urlsplit
 
       from kestra import Kestra
 
@@ -47,6 +49,47 @@ tasks:
         print("No items provided for Telegram digest")
         Kestra.outputs({"status": "no_items"})
       else:
+        def safe_text(value, limit=None):
+          text_value = str(value or "")
+          if limit:
+            text_value = text_value[:limit]
+          return html_mod.escape(text_value, quote=False)
+
+        def safe_link(value):
+          link_value = str(value or "").strip()
+          if not link_value:
+            return ""
+          parsed = urlsplit(link_value)
+          if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            return ""
+          return html_mod.escape(link_value, quote=True)
+
+        def html_to_plain(value):
+          plain = value.replace("<b>", "").replace("</b>", "")
+          while "<a href=\"" in plain:
+            start = plain.find("<a href=\"")
+            href_start = start + len("<a href=\"")
+            href_end = plain.find("\">", href_start)
+            if href_end == -1:
+              break
+            url = plain[href_start:href_end]
+            plain = plain[:start] + plain[href_end + 2:]
+            close = plain.find("</a>", start)
+            if close != -1:
+              plain = plain[:close] + f" ({url})" + plain[close + len("</a>"):]
+          plain = plain.replace("</a>", "")
+          return html_mod.unescape(plain)
+
+        def send_payload(payload_data):
+          request = urllib.request.Request(
+            f"https://api.telegram.org/bot{bot_token}/sendMessage",
+            data=json.dumps(payload_data).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+            return response.getcode(), response.read().decode("utf-8", errors="replace")
+
         by_source = {}
         for item in items:
           source_name = item.get("source_name", "Unknown")
@@ -54,7 +97,7 @@ tasks:
           by_source[source_name].append(item)
 
         lines = [
-          f"<b>DevAlert {digest_type} Premium Digest</b>",
+          f"<b>DevAlert {safe_text(digest_type)} Premium Digest</b>",
           f"<b>Total Opportunities:</b> {len(items)}",
           f"<b>Active Sources:</b> {len(by_source)}",
           "",
@@ -62,12 +105,12 @@ tasks:
 
         shown = 0
         for source_name, source_items in by_source.items():
-          lines.append(f"<b>{source_name}</b> ({len(source_items)})")
+          lines.append(f"<b>{safe_text(source_name)}</b> ({len(source_items)})")
           for item in source_items:
             if shown >= 30:
               break
-            title = (item.get("title") or item.get("name") or "Untitled")[:70]
-            link = item.get("link") or ""
+            title = safe_text(item.get("title") or item.get("name") or "Untitled", 70)
+            link = safe_link(item.get("link") or "")
             if link:
               lines.append(f"- <a href=\"{link}\">{title}</a>")
             else:
@@ -90,24 +133,29 @@ tasks:
         }
 
         try:
-          request = urllib.request.Request(
-            f"https://api.telegram.org/bot{bot_token}/sendMessage",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-          )
-          with urllib.request.urlopen(request, timeout=30) as response:
-            body = response.read().decode("utf-8", errors="replace")
-            print(f"Telegram response: {body[:200]}")
+          _, body = send_payload(payload)
+          print(f"Telegram response: {body[:200]}")
           Kestra.outputs({"status": "sent", "items": len(items), "sources": len(by_source)})
         except urllib.error.HTTPError as exc:
           error_body = exc.read().decode("utf-8", errors="replace")
-          print(f"Telegram HTTP error: {exc.code} - {error_body[:280]}")
-          Kestra.outputs({"status": "error", "error": f"HTTP {exc.code}: {error_body[:120]}"})
+          if exc.code == 400 and "can't parse entities" in error_body:
+            try:
+              print(f"Telegram HTML parse failed, retrying as plain text: {error_body[:200]}")
+              plain_payload = dict(payload)
+              plain_payload.pop("parse_mode", None)
+              plain_payload["text"] = html_to_plain(payload["text"])
+              _, body = send_payload(plain_payload)
+              print(f"Telegram response: {body[:200]}")
+              Kestra.outputs({"status": "sent_plain_text", "items": len(items), "sources": len(by_source)})
+            except Exception as retry_exc:
+              print(f"Telegram plain-text retry error: {retry_exc}")
+              Kestra.outputs({"status": "error", "error": str(retry_exc)[:120]})
+          else:
+            print(f"Telegram HTTP error: {exc.code} - {error_body[:280]}")
+            Kestra.outputs({"status": "error", "error": f"HTTP {exc.code}: {error_body[:120]}"})
         except Exception as exc:
           print(f"Telegram send error: {exc}")
           Kestra.outputs({"status": "error", "error": str(exc)[:120]})
   - id: log_sent
     type: io.kestra.plugin.core.log.Log
     message: "Telegram notification flow completed"
-
